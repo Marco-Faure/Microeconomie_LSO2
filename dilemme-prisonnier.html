@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dilemme du prisonnier – Outils interactifs, microéconomie LSO2</title>
+<title>Dilemme du prisonnier – Microéconomie LSO2</title>
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
@@ -47,18 +47,18 @@ svg.mx .cell:focus-visible rect.bg{stroke:var(--navy);stroke-width:3}
 .gcard{border:1px solid var(--line);border-radius:20px;padding:22px}
 .year{font-family:var(--serif);font-size:1.5rem;margin:0 0 4px}
 .play{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0}
-.pbtn{appearance:none;border:none;border-radius:16px;padding:18px 14px;font:inherit;font-weight:700;font-size:1rem;cursor:pointer;color:#fff;text-align:left;transition:transform .1s,filter .2s}
-.pbtn small{display:block;font-weight:500;font-size:.82rem;opacity:.9}
+.pbtn{appearance:none;border:1px solid var(--line);border-radius:8px;padding:12px 14px;font:inherit;font-size:1rem;cursor:pointer;color:var(--ink);background:#fff;text-align:left;transition:border-color .2s}
+.pbtn small{display:block;font-size:.82rem;color:var(--muted)}
 .pbtn:active{transform:scale(.98)}
-.pbtn:hover{filter:brightness(1.08)}
+.pbtn:hover{border-color:var(--ink)}
 .pbtn:disabled{opacity:.4;cursor:default;filter:none}
-.pbtn.c{background:var(--forest)}.pbtn.t{background:var(--ink)}
+.pbtn.c,.pbtn.t{background:#fff}
 .last{min-height:48px;font-size:.95rem}
 .scores{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-.sc{border-radius:14px;padding:12px 14px;border-top:3px solid var(--navy);background:var(--navy-soft)}
-.sc.su{border-top-color:var(--brick);background:var(--brick-soft)}
-.sc .h{font-size:.82rem;color:var(--muted);font-weight:600}
-.sc .v{font-family:var(--serif);font-size:1.9rem;line-height:1.1;color:var(--ink)}
+.sc{padding:2px 0 2px 12px;border-left:2px solid var(--navy)}
+.sc.su{border-left-color:var(--brick)}
+.sc .h{font-size:.82rem;color:var(--muted)}
+.sc .v{font-family:var(--serif);font-size:1.5rem;line-height:1.1;color:var(--ink)}
 .ars{display:flex;gap:3px;margin-top:8px;height:18px;align-items:flex-end}
 .ars i{width:6px;border-radius:3px 3px 1px 1px;background:var(--ink);height:18px}
 .hist{margin-top:18px}
@@ -98,8 +98,6 @@ svg.mx .cell:focus-visible rect.bg{stroke:var(--navy);stroke-width:3}
   <header class="top">
     <div>
       <h1>Le dilemme du prisonnier</h1>
-      <p class="sub">La course aux armements nucléaires</p>
-      <p class="lede">Pendant la Guerre froide, les <span class="us">États-Unis</span> et l'<span class="su">Union soviétique</span> se sont lancés dans une course aux armements. Chaque pays choisissait, schématiquement, entre deux stratégies, sans connaître le choix de l'autre.</p>
       <div class="score" style="margin-top:14px"><span id="scoreTxt"></span><span class="dots" id="dots"></span></div>
     </div>
     <div class="strats">
@@ -107,14 +105,6 @@ svg.mx .cell:focus-visible rect.bg{stroke:var(--navy);stroke-width:3}
       <div class="strat t"><b>Trahison</b><span>Accumuler un arsenal nucléaire : domination potentielle de l'adversaire.</span></div>
     </div>
   </header>
-  <details class="fiche">
-    <summary>Fiche de cours <small>Définition, formule, piège</small></summary>
-    <div class="fiche-grid">
-      <div class="fbox"><div class="ft">Définition</div><div class="fc"><p>Un <b>équilibre de Nash</b> est une situation où aucun joueur n'a intérêt à changer seul de stratégie.</p><p>Une <b>stratégie dominante</b> est la meilleure réponse d'un joueur, quelle que soit la stratégie de l'autre.</p></div></div>
-      <div class="fbox form"><div class="ft">Formule</div><div class="fc"><p>Dilemme du prisonnier : <span class="m">T > R > P > S</span>, soit domination, puis coopération mutuelle, puis course aux armements, puis vulnérabilité.</p><p>Trahir est dominant ; l'équilibre de Nash <span class="m">(P ; P)</span> est Pareto-dominé par <span class="m">(R ; R)</span>.</p></div></div>
-      <div class="fbox warn"><div class="ft">Piège</div><div class="fc"><ul><li>La coopération mutuelle n'est pas le seul optimum de Pareto : les issues où un seul pays trahit le sont aussi.</li><li>La bonne formulation : l'issue coopérative Pareto-domine l'équilibre de Nash.</li></ul></div></div>
-    </div>
-  </details>
 
   <!-- Raisonnement guidé -->
   <section class="block">
@@ -211,7 +201,7 @@ svg.mx .cell:focus-visible rect.bg{stroke:var(--navy);stroke-width:3}
   </section>
 
   <div id="site-pager"></div>
-  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Outils interactifs, microéconomie LSO2. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
 </div>
 
 <script>

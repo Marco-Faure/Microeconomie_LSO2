@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Cartes et QCM – Outils interactifs, microéconomie LSO2</title>
+<title>Cartes et QCM – Microéconomie LSO2</title>
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
@@ -58,7 +58,6 @@
   <header class="top">
     <div>
       <h1>Cartes et QCM</h1>
-      <p class="lede">Tire des cartes pour réviser les notions des deux chapitres, ou lance un QCM de dix questions pour te tester. Les questions et l'ordre des réponses changent à chaque tirage.</p>
     </div>
   </header>
 
@@ -71,6 +70,7 @@
       <button class="chip" data-ch="0" aria-pressed="true">Tout le programme</button>
       <button class="chip" data-ch="1" aria-pressed="false">Chapitre 1</button>
       <button class="chip" data-ch="2" aria-pressed="false">Chapitre 2</button>
+      <button class="chip" data-ch="3" aria-pressed="false">Chapitre 3</button>
     </div>
   </div>
 
@@ -106,12 +106,26 @@
     </div>
   </section>
 
-  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Outils interactifs, microéconomie LSO2. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
 </div>
 
 <script>
 /* Banque de questions : [chapitre, question, [bonne réponse, distracteurs...], explication] */
 const Q = [
+[3, "Un bien collectif pur est…", ["non rival et non exclusif", "rival et non exclusif", "non rival et exclusif", "produit par l'État"], "Tous consomment la même quantité, et personne ne peut en être écarté."],
+[3, "Une autoroute à péage peu fréquentée est…", ["un bien de club", "un bien collectif pur", "un bien commun", "un bien marchand"], "Un véhicule de plus ne gêne pas les autres, mais le péage exclut qui ne paie pas."],
+[3, "Les bancs de poissons sont…", ["un bien commun, exposé à la surexploitation", "un bien de club", "un bien collectif pur", "un bien marchand"], "Un poisson pêché manque aux autres (rival), mais on ne peut pas fermer l'océan (non exclusif)."],
+[3, "Une radio FM privée financée par la publicité est…", ["un bien collectif produit par une personne privée", "un bien public", "un bien de club", "un bien marchand"], "Collectif ou marchand dépend du bien ; public ou privé dépend du producteur."],
+[3, "Pour un bien collectif, la disposition à payer collective s'obtient par…", ["la somme verticale des dispositions marginales à payer", "la somme horizontale des quantités demandées", "la moyenne des dispositions à payer", "le maximum des dispositions à payer"], "À quantité donnée, on additionne ce que chacun paierait pour une unité de plus."],
+[3, "La condition de Bowen-Lindahl-Samuelson s'écrit…", ["$Σ TMS^i = TMT$", "$TMS^i = TMT$ pour chaque agent", "$TMS<sup>1</sup> = TMS<sup>2</sup>$", "$Σ TMS^i = 1$"], "Une unité de bien collectif profite à tous : on compare la somme des dispositions à payer à son coût."],
+[3, "Sur un marché, chaque acheteur de bien collectif égalise…", ["son propre TMS au TMT : le marché sous-produit", "la somme des TMS au TMT", "son TMS à celui des autres", "son TMS à zéro"], "Il ignore le bénéfice que son achat procure aux autres : c'est un effet externe positif."],
+[3, "Qu'est-ce qu'un passager clandestin ?", ["Un agent qui profite du bien collectif sans contribuer à son financement", "Un agent exclu du bien collectif", "Un agent qui surconsomme un bien commun", "Un agent qui paie plus que sa part"], "Faute d'exclusion, il n'a pas intérêt à révéler sa disposition à payer."],
+[3, "À l'équilibre de Lindahl…", ["chaque agent paie un prix égal à son TMS, et la somme des prix couvre le coût", "tous les agents paient le même prix", "seul l'agent le plus intéressé paie", "la quantité est choisie à la majorité"], "On inverse la logique du marché : la quantité est commune, les prix diffèrent."],
+[3, "La principale limite du modèle de Lindahl est…", ["que chacun a intérêt à sous-déclarer sa disposition à payer", "qu'il ne mène pas à un optimum", "que les prix ne couvrent pas le coût", "qu'il exige un vote"], "Le prix de chacun dépend de ce qu'il déclare."],
+[3, "En souscription volontaire, avec $U<sub>i</sub> = X<sub>i</sub> + a<sub>i</sub> ln Y$…", ["seul l'agent au plus fort $a<sub>i</sub>$ contribue", "chacun contribue à parts égales", "personne ne contribue", "chacun contribue selon son $a<sub>i</sub>$"], "Chacun contribue jusqu'à $Y = a<sub>i</sub>/c$ : le plus intéressé porte seul le bien, les autres sont passagers clandestins."],
+[3, "Selon le théorème de Black, le vote à la majorité retient…", ["la quantité préférée de l'électeur médian", "la quantité optimale", "la moyenne des quantités préférées", "la quantité préférée du plus intéressé"], "Avec des préférences unimodales et un nombre impair d'électeurs."],
+[3, "Le vote de Bowen conduit à l'optimum quand…", ["l'électeur médian a les préférences de l'électeur moyen", "le nombre d'électeurs est impair", "le coût est partagé à parts égales", "les préférences sont unimodales"], "Le vote égalise le TMS médian à $Cm/n$, l'optimum le TMS moyen."],
+[3, "Dans le jeu du bien public, ne rien verser est…", ["une stratégie dominante", "l'optimum de Pareto", "puni par la loi", "irrationnel"], "Un jeton versé rapporte moins d'un jeton à celui qui le verse, mais plus d'un au groupe."],
 [1, "Que mesure le surplus du consommateur ?", ["L'écart entre le prix maximum que les acheteurs sont prêts à payer et le prix qu'ils paient", "Le profit des entreprises sur le marché", "La différence entre le prix et le coût marginal", "La quantité achetée au-delà de l'équilibre"], "C'est l'évaluation monétaire de la satisfaction que les acheteurs retirent de l'échange."],
 [1, "Le surplus du producteur et le profit diffèrent…", ["des coûts fixes : $SP = π + CF$", "des coûts variables", "de la recette fiscale", "du surplus du consommateur"], "Le surplus du producteur ne retranche que les coûts variables ; le profit retranche aussi les coûts fixes."],
 [1, "Un prix plafond fixé au-dessus du prix d'équilibre…", ["n'a aucun effet sur le marché", "crée une pénurie", "crée un excédent d'offre", "augmente la perte sèche"], "Le prix d'équilibre respecte déjà le plafond : la contrainte n'est pas contraignante."],
@@ -157,7 +171,7 @@ const Q = [
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const conv = x => x.replace(/(TMS|Cm1|Cm|Bm)\^([A-Za-z]+)/g, (_, b, e) => `${b}<sup>${e}</sup>`).replace(/Cm(\d)<sup>/g, 'Cm<sub>$1</sub><sup>').replace(/_(J|t|c|p)\b/g, '<sub>$1</sub>').replace(/π(\d)\*/g, 'π<sub>$1</sub>*').replace(/q(̄?)(\d)\b/g, 'q$1<sub>$2</sub>');
 const fmt = s => s.replace(/\$([^$]+)\$/g, (_, x) => `<span class="m">${conv(x)}</span>`);
-const tag = c => `Chapitre ${c} · ${c === 1 ? 'Équilibres et optimalités' : 'Les effets externes'}`;
+const tag = c => `Chapitre ${c} · ${['', 'Équilibres et optimalités', 'Les effets externes', 'Les biens collectifs'][c]}`;
 const st = { mode: 'cartes', ch: 0 };
 const pool = () => Q.filter(q => !st.ch || q[0] === st.ch);
 

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Financer un bien collectif – Microéconomie LSO2</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<style>
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+table.t td.on,table.t th.on{background:var(--soft)}
+@media (max-width:520px){.ag{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Financement</h1>
+    </div>
+    <div class="side">
+      <span class="fn"><i>U<sub>i</sub></i> = <i>X<sub>i</sub></i> + <i>a<sub>i</sub></i> ln <i>Y</i></span>
+      <span class="fn"><i>C</i>(<i>Y</i>) = <i>cY</i></span>
+      <div class="score"><span id="scoreTxt"></span><span class="dots" id="dots"></span></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="stage">
+      <div class="stick">
+        <div class="card">
+          <svg class="ch" id="ch" aria-label="Dispositions marginales à payer et mécanismes de financement"></svg>
+          <div class="legend" id="leg"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="seg" role="group" aria-label="Mécanisme">
+          <button data-m="lindahl" aria-pressed="true">Lindahl</button>
+          <button data-m="sv" aria-pressed="false">Souscription</button>
+          <button data-m="vote" aria-pressed="false">Vote de Bowen</button>
+        </div>
+        <p id="txt"></p>
+        <div class="ag">
+          <div class="ctl"><label for="a1">Agent 1<b id="a1v"></b></label><input type="range" id="a1" min="2" max="30" step="1"></div>
+          <div class="ctl"><label for="a2">Agent 2<b id="a2v"></b></label><input type="range" id="a2" min="2" max="30" step="1"></div>
+          <div class="ctl"><label for="a3">Agent 3<b id="a3v"></b></label><input type="range" id="a3" min="2" max="30" step="1"></div>
+        </div>
+        <div class="ctl"><label for="cc">Coût marginal <span class="m">c</span><b id="ccv"></b></label><input type="range" id="cc" min="1" max="3" step="0.1"></div>
+        <div class="tw"><table class="t" id="tab"></table></div>
+        <p class="small">Gain : variation d'utilité par rapport à la souscription volontaire, en unités de bien marchand.</p>
+
+        <div class="defis">
+          <div class="defi" id="d0">
+            <div class="lab"><span class="ic"></span>Défi 1</div>
+            <div>L'équilibre de Lindahl est un optimum de Pareto. Pourquoi est-il si difficile à mettre en œuvre ?</div>
+            <div class="opts" id="q0" style="margin-top:10px">
+              <button class="opt" data-ok="0">Les prix individualisés ne couvrent pas le coût de production.</button>
+              <button class="opt" data-ok="1">Chacun paie selon ce qu'il déclare : tous ont intérêt à sous-déclarer.</button>
+              <button class="opt" data-ok="0">Les agents ne demandent jamais la même quantité.</button>
+            </div>
+            <div class="st" id="s0"></div>
+            <div class="fb">Exact. Le prix de chacun dépend de la disposition à payer qu'il annonce. Le droit de la copropriété contourne ce problème pour l'ascenseur : la part de chaque lot suit un critère observable, l'étage, et non une déclaration.</div>
+          </div>
+          <div class="defi" id="d1">
+            <div class="lab"><span class="ic"></span>Défi 2</div>
+            <div>En mode vote, règle trois coefficients <span class="m">a<sub>i</sub></span> tous différents pour que le vote retienne exactement l'optimum.</div>
+            <div class="st" id="s1"></div>
+            <div class="fb" id="f1"></div>
+          </div>
+          <div class="defi" id="d2">
+            <div class="lab"><span class="ic"></span>Défi 3</div>
+            <div>Avec les coefficients du cours, <span class="m">(10 ; 20 ; 30)</span> et <span class="m">c = 1</span>, calcule la perte de bien-être de la souscription volontaire.</div>
+            <div class="row"><input id="ans" inputmode="decimal" aria-label="Ta réponse" placeholder="Ta réponse"><button class="btn" id="chk">Vérifier</button></div>
+            <div class="st" id="s2" aria-live="polite"></div>
+            <div class="fb"><span class="m">W(Y) = 60 ln Y − Y + cste</span>, d'où <span class="m">W(60) − W(30) = 60 ln 2 − 30 ≈ 11,59</span>, soit environ 11,6 % des ressources de l'économie.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="exo"></section>
+  <div id="site-pager"></div>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+</div>
+
+<script>
+(() => {
+  const D = Defis(3);
+  const st = { m: 'lindahl', a: [10, 20, 30], c: 1 };
+  const XM = 100, YM = 3.5;
+  const svg = $('#ch');
+  const F = Frame(svg, { x1: XM, y1: YM, dx: 10, dy: 0.5, xl: 'Y', yl: 'TMS', fx: v => v, fy: v => fr(v, 1) });
+  const S = () => st.a[0] + st.a[1] + st.a[2];
+  const med = () => [...st.a].sort((u, v) => u - v)[1];
+
+  function calc() {
+    const a = st.a, c = st.c, s = S(), ys = s / c, mx = Math.max(...a), yn = mx / c, imx = a.indexOf(mx);
+    const proj = a.map(v => 3 * v / c), yv = 3 * med() / c;
+    const tL = a.map(v => v), tN = a.map((v, i) => i === imx ? mx : 0), tV = a.map(() => c * yv / 3);
+    const gain = (y, t) => a.map((v, i) => v * Math.log(y / yn) - (t[i] - tN[i]));
+    const W = y => s * Math.log(y) - c * y;
+    return { a, c, s, ys, yn, imx, proj, yv, tL, tN, tV, gL: gain(ys, tL), gV: gain(yv, tV), pL: a.map(v => v / ys), lossN: W(ys) - W(yn), lossV: W(ys) - W(yv) };
+  }
+
+  function render() {
+    const R = calc(), { a, c, s, ys, yn, yv } = R, m = st.m;
+    let g = '';
+    a.forEach((v, i) => g += F.curve(x => v / x, v / (YM * 1.2), XM, (m === 'sv' && i === R.imx) ? C.ink : C.gray, (m === 'sv' && i === R.imx) ? 2.2 : 1.5, (m === 'sv' && i === R.imx) ? '' : 'stroke-dasharray="5 4"', 140));
+    g += F.curve(x => s / x, s / (YM * 1.2), XM, C.navy, 2.6, '', 200) + F.seg(0, c, XM, c, C.brick, 2.2);
+    let t = F.dot(ys, c, C.navy) + `<text class="tag mt" x="${F.X(ys)}" y="${F.Y(0) + 32}" text-anchor="middle" fill="${C.navy}">Y*</text>`;
+    if (m === 'lindahl') {
+      a.forEach((v, i) => { const p = v / ys; g += F.seg(0, p, ys, p, C.faint, 1.2, 'stroke-dasharray="3 4"'); t += F.dot(ys, p, C.ink, 4) + `<text class="tag" x="${F.X(0) + 6}" y="${F.Y(p) - 5}" fill="${C.ink}">p${'₁₂₃'[i]} = ${fr(p)}</text>`; });
+      g += F.seg(ys, 0, ys, YM, C.navy, 1.2, 'stroke-dasharray="4 4"');
+    }
+    if (m === 'sv') {
+      t += F.dot(yn, c, C.ink) + `<text class="tag mt" x="${F.X(yn)}" y="${F.Y(0) + 32}" text-anchor="middle" fill="${C.ink}">Y<tspan dy="4" font-size="11">N</tspan></text>`;
+      let d = `M${F.X(yn)} ${F.Y(c)}`; for (let i = 0; i <= 50; i++) { const x = yn + (ys - yn) * i / 50; d += `L${F.X(x).toFixed(1)} ${F.Y(s / x).toFixed(1)}`; }
+      if (ys > yn) g += `<path d="${d}Z" fill="${C.brick}" fill-opacity=".25"/>`;
+    }
+    if (m === 'vote') {
+      g += F.seg(0, c / 3, XM, c / 3, C.ink, 1.4, 'stroke-dasharray="6 4"');
+      t += `<text class="tag" x="${F.X(XM) - 4}" y="${F.Y(c / 3) - 8}" text-anchor="end" fill="${C.ink}">c / 3 = ${fr(c / 3)}</text>`;
+      R.proj.forEach((y, i) => { if (y <= XM) t += F.dot(y, c / 3, a[i] === med() ? C.ink : '#fff', 4.5, a[i] === med() ? '#fff' : C.ink); });
+      if (yv <= XM) { g += F.seg(yv, 0, yv, YM, C.ink, 1.2, 'opacity=".5"'); t += `<text class="tag" x="${F.X(yv) + 6}" y="${F.Y(YM) + 14}" fill="${C.ink}">vote</text>`; }
+      if (Math.abs(yv - ys) > 4 && yv <= XM) t += `<text class="tag mt" x="${F.X(yv)}" y="${F.Y(0) + 32}" text-anchor="middle" fill="${C.ink}">Y<tspan dy="4" font-size="11">v</tspan></text>`;
+    }
+    t += `<text class="tag" x="${F.X(XM) - 4}" y="${F.Y(c) - 8}" text-anchor="end" fill="${C.brick}">c = ${fr(c)}</text>`;
+    F.draw(g, t);
+
+    $('#leg').innerHTML = `<span><i class="ln dash" style="border-color:#8A909B"></i>TMS de chaque agent</span><span><i class="ln" style="border-color:var(--navy)"></i>Somme des TMS</span><span><i class="ln" style="border-color:var(--brick)"></i>Coût marginal</span>`
+      + (m === 'sv' ? '<span><i style="background:rgba(182,50,28,.25)"></i>Perte de bien-être</span>' : m === 'vote' ? '<span><i class="ln dash" style="border-color:var(--ink)"></i>Part de chacun, c / 3</span>' : '');
+    const top = R.imx + 1;
+    $('#txt').innerHTML = m === 'lindahl'
+      ? `Chaque agent paie un prix à sa mesure, <span class="m">p<sub>i</sub> = TMS<sup>i</sup>(Y*)</span>. Tous demandent alors <span class="m">Y* = ${fr(ys)}</span> et les prix couvrent le coût : <span class="m">${R.pL.map(p => fr(p)).join(' + ')} = ${fr(c)}</span>.`
+      : m === 'sv'
+      ? `Chacun contribue en tenant les autres pour donnés. Seul l'agent ${top} paie, jusqu'à <span class="m">TMS<sup>${top}</sup> = c</span>, soit <span class="m">Y<sup>N</sup> = ${fr(yn)}</span>. Les autres sont passagers clandestins. Perte de bien-être : ${fr(R.lossN)}.`
+      : `Coût partagé à parts égales : chacun propose la quantité où <span class="m">TMS<sup>i</sup> = c/3</span>, soit ${R.proj.map(fr).join(', ')}. La majorité retient le projet médian, <span class="m">${fr(yv)}</span>, ${Math.abs(yv - ys) < 1e-9 ? 'qui est l\'optimum' : yv < ys ? `inférieur à l'optimum ${fr(ys)}` : `supérieur à l'optimum ${fr(ys)}`}. Perte : ${fr(R.lossV)}.`;
+
+    const col = k => k === m ? ' class="on"' : '';
+    $('#tab').innerHTML = `<tr><th>Agent</th><th${col('lindahl')}>Lindahl</th><th${col('sv')}>Souscription</th><th${col('vote')}>Vote</th><th${col('lindahl')}>Gain Lindahl</th><th${col('vote')}>Gain vote</th></tr>`
+      + a.map((v, i) => `<tr><td>${i + 1} · a = ${v}</td><td${col('lindahl')}>${fr(R.tL[i])}</td><td${col('sv')}>${fr(R.tN[i])}</td><td${col('vote')}>${fr(R.tV[i])}</td><td${col('lindahl')}>${fr(R.gL[i])}</td><td${col('vote')}>${fr(R.gV[i])}</td></tr>`).join('')
+      + `<tr class="tot"><td>Quantité Y</td><td${col('lindahl')}>${fr(ys)}</td><td${col('sv')}>${fr(yn)}</td><td${col('vote')}>${fr(yv)}</td><td></td><td></td></tr>`;
+    ['a1', 'a2', 'a3'].forEach((id, i) => $('#' + id + 'v').textContent = 'a = ' + a[i]);
+    $('#ccv').textContent = fr(c);
+  }
+  function checks() {
+    const a = st.a, distinct = new Set(a).size === 3, ok = 3 * med() === S();
+    if (st.m === 'vote' && distinct && ok) D.win(1, `Bien vu. Le vote égalise le TMS <i>médian</i> à <span class="m">c/3</span>, l'optimum le TMS <i>moyen</i>. Ici le coefficient médian, ${med()}, égale la moyenne, ${fr(S() / 3)} : le vote est optimal.`);
+    else if (st.m === 'vote') $('#s1').textContent = `Médian : ${med()} ; moyenne : ${fr(S() / 3)}.` + (distinct ? '' : ' Les trois coefficients doivent être différents.');
+  }
+  function setMode(mm) { st.m = mm; document.querySelectorAll('[data-m]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.m === mm))); render(); checks(); }
+  document.querySelectorAll('[data-m]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
+  ['a1', 'a2', 'a3'].forEach((id, i) => { const r = $('#' + id); r.value = st.a[i]; r.addEventListener('input', () => { st.a[i] = +r.value; render(); checks(); }); });
+  const cc = $('#cc'); cc.value = st.c; cc.addEventListener('input', () => { st.c = +cc.value; render(); checks(); });
+  document.querySelectorAll('#q0 .opt').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ok === '1') { document.querySelectorAll('#q0 .opt').forEach(o => o.disabled = true); b.classList.add('right'); $('#s0').textContent = ''; D.win(0); }
+    else { b.classList.add('wrong'); b.disabled = true; $('#s0').textContent = 'Non : regarde la ligne « Lindahl » du tableau, la somme couvre bien le coût.'; }
+  }));
+  const target = 60 * Math.log(2) - 30;
+  const chk = () => { const v = lireNombre($('#ans').value); if (isNaN(v)) return; if (Math.abs(v - target) <= 0.02) D.win(2); else $('#s2').textContent = Math.abs(v - 30) < 0.5 ? 'C\'est l\'écart de quantité. La perte se mesure en bien-être : W(Y) = 60 ln Y − Y.' : 'Pas tout à fait. Écris W(Y) = Σ U_i, puis calcule W(60) − W(30).'; };
+  $('#chk').addEventListener('click', chk); $('#ans').addEventListener('keydown', e => { if (e.key === 'Enter') chk(); });
+  setMode('lindahl');
+})();
+Exercice('#exo', () => (Math.random() < 0.5 ? GEN.lindahl : GEN.bowen).gen());
+</script>
+</body>
+</html>

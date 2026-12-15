@@ -3,155 +3,115 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Outils interactifs – Microéconomie LSO2</title>
+<title>Microéconomie LSO2</title>
+<meta name="description" content="Outils interactifs, fiches et exercices pour le cours de microéconomie LSO2.">
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
 <style>
-
-.hero{padding:clamp(16px,4vw,44px) 0 clamp(18px,3vw,30px)}
-.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,7vw,5rem);line-height:.95;letter-spacing:-.02em;margin:0}
-.hero h1 span{display:block;color:var(--muted);font-weight:400;font-style:italic;font-size:.55em;margin-top:.25em}
-.hero p{max-width:60ch;color:var(--muted);margin:20px 0 0;font-size:1.05rem}
-.toc{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:8px 0 10px}
-.toc a{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none;color:var(--ink);transition:border-color .2s}
-.toc a:hover{border-color:var(--ink)}
-.toc .n{font-family:var(--serif);font-weight:600;font-size:2.2rem;line-height:1;color:var(--navy);min-width:28px}
-.toc b{font-family:var(--serif);font-weight:600;font-size:1.15rem;display:block}
-.toc small{color:var(--muted);font-size:.84rem}
-.chap{padding-top:36px;margin-top:28px;border-top:1px solid var(--line);scroll-margin-top:12px}
-.chap header{display:grid;grid-template-columns:auto 1fr;gap:4px 22px;align-items:baseline;margin-bottom:22px}
-.chap .num{font-family:var(--serif);font-weight:600;font-size:clamp(3.4rem,7vw,5rem);line-height:.85;color:var(--navy);grid-row:span 2}
-.chap .k{font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
-.chap h2{font-family:var(--serif);font-weight:600;font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.05;margin:0}
-.chap header p{grid-column:2;margin:6px 0 0;color:var(--muted);max-width:64ch}
-.tools{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
-.tool a{display:flex;flex-direction:column;height:100%;border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
-.tool a:hover{border-color:var(--ink);transform:translateY(-2px)}
-.tool .ill{background:var(--soft);display:grid;place-items:center;padding:14px 0}
-.tool .ill svg{width:170px;height:118px}
-.tool .body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
-.tool .idx{font-size:.76rem;font-weight:700;color:var(--muted)}
-.tool h2{font-family:var(--serif);font-weight:600;font-size:1.3rem;line-height:1.15;margin:0}
-.tool p{margin:0;color:var(--muted);font-size:.93rem}
-.tool .tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:8px}
-.tool .tags span{font-size:.76rem;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--soft)}
-footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.tool a{transition:none}.tool a:hover{transform:none}}
-@media (max-width:760px){.toc{grid-template-columns:1fr}}
-.toc a.rev .n{color:var(--forest)}
-.chap .num{background:none;border:0;padding:0;border-radius:0}
-.rev-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px 28px;align-items:center;border:1px solid var(--line);border-radius:18px;padding:20px 24px;text-decoration:none;color:inherit;transition:border-color .2s}
-.rev-card:hover{border-color:var(--ink)}
-.rev-card .deck{position:relative;width:118px;height:84px}
-.rev-card .deck i{position:absolute;inset:0;border-radius:10px;border:1.5px solid var(--ink);background:#fff}
-.rev-card .deck i:nth-child(1){transform:rotate(-8deg) translate(-6px,4px);background:var(--navy-soft)}
-.rev-card .deck i:nth-child(2){transform:rotate(5deg) translate(6px,2px);background:var(--forest-soft)}
-.rev-card .deck i:nth-child(3){display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:1.6rem}
-.rev-card h3{font-family:var(--serif);font-weight:600;font-size:1.4rem;margin:0 0 4px}
-.rev-card p{margin:0;color:var(--muted)}
-.rev-card .go{font-weight:700;padding:10px 16px;border-radius:12px;border:1.5px solid var(--ink);white-space:nowrap}
-.rev-card:hover .go{background:var(--ink);color:#fff}
-@media (max-width:700px){.rev-card{grid-template-columns:1fr}.rev-card .go{justify-self:start}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px 48px;align-items:center;margin:26px 0 30px}
+.hero h1{font-size:clamp(2.3rem,5vw,3.4rem);margin:0 0 12px}
+.hero p{color:var(--muted);margin:0;font-size:1.05rem}
+.marche{width:100%;height:auto;display:block}
+.marche text{font-family:var(--sans);font-size:12px;fill:var(--muted)}
+.marche .ax{stroke:var(--ink);stroke-width:1.2;fill:none}
+.marche .cv{fill:none;stroke-width:2}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:22px}
+.cols h2{font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.cols ul{list-style:none;margin:0;padding:0}
+.cols li{margin:0 0 7px;line-height:1.35}
+.cols a{color:var(--ink);text-decoration:none}
+.cols a:hover{text-decoration:underline;text-underline-offset:4px}
+.cols small{color:var(--muted);margin-right:6px}
+@media (max-width:980px){.cols{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:860px){.hero{grid-template-columns:1fr}.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (prefers-reduced-motion:reduce){.marche .anim{display:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div id="site-nav"></div>
   <section class="hero">
-    <h1>Outils interactifs<span>Microéconomie LSO2</span></h1>
-    <p>Des ateliers à manipuler pour accompagner le cours, classés par chapitre, avec des défis à relever et une fiche de cours. Pour réviser, tire des cartes ou lance un QCM.</p>
+    <div>
+      <h1>Microéconomie</h1>
+      <p>Outils interactifs, fiches et exercices pour le cours de LSO2.</p>
+    </div>
+    <svg class="marche" viewBox="0 0 540 300" role="img" aria-label="Offre et demande : le prix tâtonne jusqu'à l'équilibre">
+      <path d="M60 40 L265.3 152.4 L60 152.4Z" fill="#006EB8" fill-opacity=".08"/>
+      <path d="M60 152.4 L265.3 152.4 L60 260Z" fill="#009B55" fill-opacity=".08"/>
+      <path class="ax" d="M60 20 V280 H510"/>
+      <path class="cv" d="M60 40 L480 270" stroke="#B6321C"/>
+      <path class="cv" d="M60 260 L480 40" stroke="#006EB8"/>
+      <text x="486" y="274">D</text><text x="486" y="44">O</text>
+      <text x="44" y="24" text-anchor="end">p</text><text x="510" y="296" text-anchor="end">q</text>
+      <g class="anim">
+        <line x1="60" x2="510" stroke="var(--ink)" stroke-width="1" stroke-dasharray="4 4" opacity=".5">
+          <animate attributeName="y1" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="70;225;105;195;130;172;143;160;149;154;152.4;152.4" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+          <animate attributeName="y2" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="70;225;105;195;130;172;143;160;149;154;152.4;152.4" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+        </line>
+        <circle r="4.5" fill="#B6321C">
+          <animate attributeName="cy" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="70;225;105;195;130;172;143;160;149;154;152.4;152.4" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+          <animate attributeName="cx" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="114.8;397.8;178.7;343;224.3;301;248.1;279.1;259;268.2;265.3;265.3" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+        </circle>
+        <circle r="4.5" fill="#006EB8">
+          <animate attributeName="cy" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="70;225;105;195;130;172;143;160;149;154;152.4;152.4" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+          <animate attributeName="cx" dur="9s" repeatCount="indefinite" keyTimes="0;0.091;0.182;0.273;0.364;0.455;0.545;0.636;0.727;0.818;0.909;1" values="422.7;126.8;355.9;184.1;308.2;228;283.4;250.9;271.9;262.4;265.3;265.3" calcMode="spline" keySplines="0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0.4 0 0.2 1;0 0 1 1"/>
+        </circle>
+      </g>
+      <circle cx="265.3" cy="152.4" r="5" fill="#fff" stroke="var(--ink)" stroke-width="1.5"/>
+      <path class="etoile" d="M265.3 116 l3.2 7 7.6 .8 -5.7 5.1 1.6 7.5 -6.7 -3.9 -6.7 3.9 1.6 -7.5 -5.7 -5.1 7.6 -.8Z" fill="#B8862B"/>
+      <text x="275" y="146">E</text>
+    </svg>
   </section>
-  <div class="toc"><a href="#ch1"><span class="n">1</span><span><b>Équilibres et optimalités</b><small>5 outils</small></span></a><a href="#ch2"><span class="n">2</span><span><b>Les effets externes</b><small>4 outils</small></span></a><a href="#reviser" class="rev"><span class="n">?</span><span><b>Réviser</b><small>Cartes, exercices, lexique</small></span></a></div>
-  <section class="chap" id="ch1">
-    <header><span class="num">1</span><span class="k">Chapitre 1</span><h2>Équilibres et optimalités</h2><p>Surplus, équilibre général, optimum de Pareto, fiscalité et premiers pas en théorie des jeux.</p></header>
-    <ul class="tools"><li class="tool"><a href="surplus.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118">
-        <path d="M18 104 H156 M18 104 V10" stroke="#1A2130" stroke-width="1.4"/>
-        <path d="M18 18 L62 46.7 L18 46.7Z" fill="#006EB8" fill-opacity=".22"/>
-        <path d="M18 46.7 L62 46.7 L62 65.7 L18 92Z" fill="#009B55" fill-opacity=".24"/>
-        <path d="M62 46.7 L77 56.6 L62 65.7Z" fill="#B6321C" fill-opacity=".32"/>
-        <path d="M18 18 L150 104" stroke="#B6321C" stroke-width="2.4"/>
-        <path d="M18 92 L152 12" stroke="#006EB8" stroke-width="2.4"/>
-        <path d="M62 12 V104" stroke="#1A2130" stroke-width="1.4" stroke-dasharray="4 3"/>
-      </svg></div><div class="body"><span class="idx">1.1</span><h2>Surplus et perte sèche</h2>
-        <p>Ce que gagnent acheteurs et vendeurs à l'échange, et ce que détruisent un prix plafond, un prix plancher ou un quota.</p>
-        <div class="tags"><span>Surplus du consommateur</span><span>Surplus du producteur</span><span>Perte sèche</span></div></div></a></li>
-<li class="tool"><a href="edgeworth.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118">
-        <rect x="14" y="10" width="142" height="98" fill="#fff" stroke="#1A2130" stroke-width="1.6"/>
-        <path d="M44 10 C 50 60, 80 88, 156 96" fill="none" stroke="#006EB8" stroke-width="2.4"/>
-        <path d="M14 30 C 70 32, 118 50, 134 108" fill="none" stroke="#B6321C" stroke-width="2.4"/>
-        <path d="M46 31 C 90 36, 120 56, 128 88 C 96 84, 62 62, 46 31Z" fill="#009B55" fill-opacity=".18"/>
-        <path d="M14 108 C 60 90, 110 60, 156 10" fill="none" stroke="#1A2130" stroke-width="1.4" stroke-dasharray="4 4"/>
-        <circle cx="46" cy="31" r="4.5" fill="#1A2130" stroke="#fff" stroke-width="1.5"/>
-      </svg></div><div class="body"><span class="idx">1.2</span><h2>La boîte d'Edgeworth</h2>
-        <p>Économie d'échange à deux agents et deux biens. Des gains à l'échange jusqu'aux deux théorèmes du bien-être.</p>
-        <div class="tags"><span>Courbe des contrats</span><span>Équilibre général</span><span>Théorèmes du bien-être</span></div></div></a></li>
-<li class="tool"><a href="pareto.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118">
-        <path d="M22 100 V20" stroke="#B6321C" stroke-width="1.6"/><path d="M22 100 H156" stroke="#006EB8" stroke-width="1.6"/>
-        <path d="M22 26 H44 V46 H84 V64 H118 V88 H146 V100" fill="none" stroke="#009B55" stroke-width="2.2" stroke-dasharray="5 4"/>
-        <g fill="#009B55" stroke="#fff" stroke-width="1.5"><circle cx="44" cy="26" r="6"/><circle cx="84" cy="46" r="6"/><circle cx="118" cy="64" r="6"/><circle cx="146" cy="88" r="6"/></g>
-        <g fill="#E1E4E9" stroke="#A3A9B3" stroke-width="1.5"><circle cx="62" cy="70" r="6"/><circle cx="96" cy="82" r="6"/><circle cx="36" cy="58" r="6"/></g>
-      </svg></div><div class="body"><span class="idx">1.3</span><h2>Optimum de Pareto</h2>
-        <p>Comparer des issues, repérer celles qui en Pareto-dominent d'autres, puis identifier tous les optima.</p>
-        <div class="tags"><span>Pareto-dominance</span><span>Frontière</span><span>Efficacité et équité</span></div></div></a></li>
-<li class="tool"><a href="fiscalite.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118">
-        <path d="M18 104 H156 M18 104 V10" stroke="#1A2130" stroke-width="1.4"/>
-        <rect x="18" y="45.4" width="46" height="23.1" fill="#8A909B" fill-opacity=".35"/>
-        <path d="M64 45.4 L82 57.7 L64 68.5Z" fill="#B6321C" fill-opacity=".32"/>
-        <path d="M18 14 L150 104" stroke="#B6321C" stroke-width="2.4"/>
-        <path d="M18 96 L152 16" stroke="#006EB8" stroke-width="2.4"/>
-        <path d="M18 73 L150 -5.8" stroke="#006EB8" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <path d="M57 48 V66" stroke="#1A2130" stroke-width="1.4" marker-start="url(#a)" marker-end="url(#a)"/>
-        <defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1A2130"/></marker></defs>
-      </svg></div><div class="body"><span class="idx">1.4</span><h2>Incidence de la fiscalité</h2>
-        <p>Qui paie vraiment une taxe ? Coin fiscal, élasticités, recette fiscale et perte sèche, taxe unitaire et <i>ad valorem</i>.</p>
-        <div class="tags"><span>Incidence fiscale</span><span>Élasticités</span><span>Recette fiscale</span></div></div></a></li>
-<li class="tool"><a href="dilemme-prisonnier.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118">
-        <rect x="18" y="12" width="134" height="94" rx="6" fill="#fff" stroke="#E2E5EA" stroke-width="1.5"/>
-        <path d="M85 12 V106 M18 59 H152" stroke="#E2E5EA" stroke-width="1.5"/>
-        <ellipse cx="51" cy="35" rx="26" ry="13" fill="none" stroke="#009B55" stroke-width="2.4"/>
-        <rect x="92" y="65" width="54" height="35" rx="7" fill="none" stroke="#1A2130" stroke-width="1.8" stroke-dasharray="5 4"/>
-        <g style="font-family:'STIX Two Text',serif" font-size="15" text-anchor="middle">
-          <text x="51" y="40"><tspan fill="#006EB8">3</tspan> ; <tspan fill="#B6321C">3</tspan></text>
-          <text x="118" y="40"><tspan fill="#006EB8">0</tspan> ; <tspan fill="#B6321C">4</tspan></text>
-          <text x="51" y="87"><tspan fill="#006EB8">4</tspan> ; <tspan fill="#B6321C">0</tspan></text>
-          <text x="119" y="87"><tspan fill="#006EB8">1</tspan> ; <tspan fill="#B6321C">1</tspan></text>
-        </g>
-      </svg></div><div class="body"><span class="idx">1.5</span><h2>Le dilemme du prisonnier</h2>
-        <p>La course aux armements nucléaires entre les États-Unis et l'URSS : stratégies dominantes, équilibre de Nash, et une partie répétée à jouer.</p>
-        <div class="tags"><span>Équilibre de Nash</span><span>Stratégie dominante</span><span>Jeu répété</span></div></div></a></li>
-</ul>
-  </section>
-  <section class="chap" id="ch2">
-    <header><span class="num">2</span><span class="k">Chapitre 2</span><h2>Les effets externes</h2><p>Quand l'équilibre de marché s'écarte de l'optimum, et les instruments pour y revenir : taxe, subvention, fusion, droits de propriété.</p></header>
-    <ul class="tools"><li class="tool"><a href="ch2-externalites.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118"><path d="M18 104 H156 M18 104 V8" stroke="#1A2130" stroke-width="1.4"/>
-  <path d="M65.8 46.6 L86.3 22 L86.3 60.6Z" fill="#B6321C" fill-opacity=".3"/>
-  <path d="M18 14 L150 104" stroke="#B6321C" stroke-width="2.4"/><path d="M18 104 L150 20" stroke="#8A909B" stroke-width="2.2"/>
-  <path d="M18 104 L96.3 10" stroke="#006EB8" stroke-width="2.4"/><circle cx="65.8" cy="46.6" r="3.5" fill="#009B55"/><circle cx="86.3" cy="60.6" r="3.5" fill="#1A2130"/></svg></div><div class="body"><span class="idx">2.1</span><h2>Coût privé, coût social</h2><p>Pourquoi le marché surproduit un bien polluant et sous-produit la R&amp;D. Mesurer la perte sèche et classer les externalités.</p><div class="tags"><span>Externalités</span><span>Coût marginal social</span><span>Perte sèche</span></div></div></a></li>
-<li class="tool"><a href="ch2-pigou.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118"><path d="M18 104 H156 M18 104 V8" stroke="#1A2130" stroke-width="1.4"/>
-  <rect x="18" y="46.6" width="47.8" height="27" fill="#006EB8" fill-opacity=".18"/>
-  <path d="M18 14 L150 104" stroke="#B6321C" stroke-width="2.4"/><path d="M18 104 L150 20" stroke="#8A909B" stroke-width="2.2"/>
-  <path d="M18 104 L96.3 10" stroke="#006EB8" stroke-width="2.4"/><path d="M18 77 L131 5" stroke="#1A2130" stroke-width="1.8" stroke-dasharray="5 4"/>
-  <circle cx="65.8" cy="46.6" r="4" fill="#009B55" stroke="#fff" stroke-width="1.5"/></svg></div><div class="body"><span class="idx">2.2</span><h2>Taxe pigouvienne et subvention</h2><p>Trouver la taxe qui ramène le marché à l'optimum, la comparer à une subvention, puis compenser les perdants par des transferts forfaitaires.</p><div class="tags"><span>Taxe pigouvienne</span><span>Subvention</span><span>Transferts forfaitaires</span></div></div></a></li>
-<li class="tool"><a href="ch2-fusion.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118"><rect x="18" y="8" width="138" height="96" fill="#F0F4F8"/>
-  <ellipse cx="88" cy="50" rx="66" ry="44" fill="#006EB8" fill-opacity=".14"/><ellipse cx="88" cy="50" rx="44" ry="29" fill="#006EB8" fill-opacity=".22"/>
-  <ellipse cx="88" cy="50" rx="22" ry="14" fill="#006EB8" fill-opacity=".38"/><path d="M18 104 H156 M18 104 V8" stroke="#1A2130" stroke-width="1.4"/>
-  <circle cx="88" cy="50" r="9" fill="none" stroke="#009B55" stroke-width="2.5"/><circle cx="88" cy="50" r="4" fill="#1A2130"/>
-  <path d="M50 78 L80 56" stroke="#009B55" stroke-width="2.6" stroke-linecap="round"/><circle cx="50" cy="78" r="4" fill="#1A2130"/></svg></div><div class="body"><span class="idx">2.3</span><h2>Fusion et profit joint</h2><p>Internaliser l'externalité en fusionnant les deux firmes : plan de production optimal, puis partage du gain pour que chacune accepte.</p><div class="tags"><span>Internalisation</span><span>Profit joint</span><span>Zone d'accord</span></div></div></a></li>
-<li class="tool"><a href="ch2-coase.html"><div class="ill" aria-hidden="true"><svg viewBox="0 0 170 118"><path d="M18 104 H156 M18 104 V8" stroke="#1A2130" stroke-width="1.4"/>
-  <rect x="95.1" y="66.6" width="34.9" height="37.4" fill="#009B55" fill-opacity=".24"/>
-  <path d="M130 10 V104" stroke="#1A2130" stroke-width="1.3" stroke-dasharray="4 3"/><path d="M18 66.6 H150" stroke="#1A2130" stroke-width="1.3"/>
-  <path d="M18 14 L150 104" stroke="#006EB8" stroke-width="2.4"/><path d="M18 104 L150 40" stroke="#B6321C" stroke-width="2.4"/>
-  <circle cx="95.1" cy="66.6" r="4" fill="#009B55" stroke="#fff" stroke-width="1.5"/></svg></div><div class="body"><span class="idx">2.4</span><h2>Droits de propriété et théorème de Coase</h2><p>Créer un marché de droits à polluer, changer leur propriétaire, puis mesurer ce que les coûts de transaction font au théorème.</p><div class="tags"><span>Droits à polluer</span><span>Théorème de Coase</span><span>Coûts de transaction</span></div></div></a></li>
-</ul>
-  </section>
-  <section class="chap" id="reviser">
-    <header><span class="num" style="color:var(--forest)">?</span><span class="k">Révisions</span><h2>Réviser</h2><p>Des cartes et des QCM pour revoir les notions, des exercices de calcul à valeurs aléatoires, et un lexique de toutes les définitions.</p></header>
-    <a class="rev-card" href="cartes.html"><span class="deck" aria-hidden="true"><i></i><i></i><i>?</i></span><span><h3>Tirer des cartes</h3><p>Question au recto, réponse et explication au verso. Choisis le chapitre, puis révise ou teste-toi.</p></span><span class="go">Commencer</span></a>
-    <a class="rev-card" href="exercices.html" style="margin-top:14px"><span class="deck" aria-hidden="true"><i></i><i></i><i>Σ</i></span><span><h3>Générer des exercices</h3><p>Choisis les thèmes et le nombre d'exercices : nouvelles valeurs à chaque tirage, vérification en ligne, impression avec ou sans corrigé.</p></span><span class="go">Composer</span></a>
-    <a class="rev-card" href="lexique.html" style="margin-top:14px"><span class="deck" aria-hidden="true"><i></i><i></i><i>A</i></span><span><h3>Lexique</h3><p>Toutes les définitions des deux chapitres, avec une recherche et un lien vers l'outil concerné.</p></span><span class="go">Consulter</span></a>
-  </section>
-  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Outils interactifs, microéconomie LSO2. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+
+  <div class="cols">
+    <section>
+      <h2>Fiches</h2>
+      <ul>
+        <li><a href="fiches.html#ch1"><small>1</small>Équilibres et optimalités</a></li>
+        <li><a href="fiches.html#ch2"><small>2</small>Effets externes</a></li>
+        <li><a href="fiches.html#ch3"><small>3</small>Biens collectifs</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Chapitre 1</h2>
+      <ul>
+        <li><a href="surplus.html">Surplus et perte sèche</a></li>
+        <li><a href="edgeworth.html">Boîte d'Edgeworth</a></li>
+        <li><a href="pareto.html">Optimum de Pareto</a></li>
+        <li><a href="fiscalite.html">Incidence fiscale</a></li>
+        <li><a href="dilemme-prisonnier.html">Dilemme du prisonnier</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Chapitre 2</h2>
+      <ul>
+        <li><a href="ch2-externalites.html">Coût privé, coût social</a></li>
+        <li><a href="ch2-pigou.html">Taxe et subvention</a></li>
+        <li><a href="ch2-fusion.html">Fusion</a></li>
+        <li><a href="ch2-coase.html">Droits de propriété</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Chapitre 3</h2>
+      <ul>
+        <li><a href="ch3-typologie.html">Rivalité et exclusion</a></li>
+        <li><a href="ch3-bls.html">Production optimale</a></li>
+        <li><a href="ch3-financement.html">Financement</a></li>
+        <li><a href="ch3-jeu.html">Jeu du bien public</a></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Réviser</h2>
+      <ul>
+        <li><a href="cartes.html">Cartes et QCM</a></li>
+        <li><a href="exercices.html">Générateur d'exercices</a></li>
+        <li><a href="lexique.html">Lexique</a></li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
 </div>
 </body>
 </html>

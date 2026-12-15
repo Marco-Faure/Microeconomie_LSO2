@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Production optimale d'un bien collectif – Microéconomie LSO2</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<script src="exercices.js"></script>
+<style>
+.ag{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 16px}
+.lamp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.voisins{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 14px}
+.voisin{padding:2px 0 2px 12px;border-left:2px solid var(--line)}
+.voisin .h{font-size:.78rem;color:var(--muted)}
+.voisin .v{font-family:var(--serif);font-size:1.3rem}
+.cost{font-family:var(--serif);font-size:1.15rem;margin:0 0 6px}
+.lamp .opts{grid-template-columns:1fr 1fr}
+.lamp .opt{text-align:center}
+@media (max-width:880px){.lamp{grid-template-columns:1fr}}
+@media (max-width:520px){.ag{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Production optimale</h1>
+    </div>
+    <div class="side">
+      <span class="fn"><i>U<sub>i</sub></i> = <i>X<sub>i</sub></i> + <i>a<sub>i</sub></i> ln <i>Y</i></span>
+      <span class="fn"><i>TMS<sup>i</sup></i> = <i>a<sub>i</sub></i> / <i>Y</i></span>
+      <div class="score"><span id="scoreTxt"></span><span class="dots" id="dots"></span></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="stage">
+      <div class="stick">
+        <div class="card">
+          <svg class="ch" id="ch" aria-label="Dispositions marginales à payer et coût marginal du bien collectif"></svg>
+          <div class="legend">
+            <span><i class="ln dash" style="border-color:#8A909B"></i>TMS de chaque agent</span>
+            <span><i class="ln" style="border-color:var(--navy)"></i>Somme des TMS</span>
+            <span><i class="ln" style="border-color:var(--brick)"></i>TMT</span>
+            <span><i style="background:rgba(182,50,28,.25)"></i>Perte de la souscription</span>
+          </div>
+          <div class="insp" id="insp" aria-live="polite"></div>
+          <div style="padding:0 14px"><input type="range" id="yi" min="1" max="100" step="0.5" aria-label="Quantité inspectée"></div>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-top:0">Préférences</h3>
+        <div class="ag">
+          <div class="ctl"><label for="a1">Agent 1<b id="a1v"></b></label><input type="range" id="a1" min="2" max="30" step="1"></div>
+          <div class="ctl"><label for="a2">Agent 2<b id="a2v"></b></label><input type="range" id="a2" min="2" max="30" step="1"></div>
+          <div class="ctl"><label for="a3">Agent 3<b id="a3v"></b></label><input type="range" id="a3" min="2" max="30" step="1"></div>
+        </div>
+        <div class="ctl"><label for="cc">Coût marginal, <span class="m">TMT = c</span><b id="ccv"></b></label><input type="range" id="cc" min="1" max="3" step="0.1"></div>
+        <div class="nums">
+          <div class="num navy"><div class="h">Optimum, condition BLS</div><div class="v" id="nS"></div></div>
+          <div class="num ink"><div class="h">Marché ou souscription</div><div class="v" id="nN"></div></div>
+          <div class="num brick"><div class="h">Perte de bien-être</div><div class="v" id="nW"></div></div>
+        </div>
+        <p class="note" id="cond"></p>
+
+        <div class="defis">
+          <div class="defi" id="d0">
+            <div class="lab"><span class="ic"></span>Défi 1</div>
+            <div>Fais glisser la ligne jusqu'à la quantité où une unité de plus coûte exactement ce qu'elle vaut pour l'ensemble des agents.</div>
+            <div class="st" id="s0"></div>
+            <div class="fb" id="f0"></div>
+          </div>
+          <div class="defi" id="d1">
+            <div class="lab"><span class="ic"></span>Défi 2</div>
+            <div>Pour obtenir la disposition à payer collective d'un bien collectif, on additionne…</div>
+            <div class="opts" id="q1" style="margin-top:10px">
+              <button class="opt" data-ok="0">les quantités demandées par chacun, à prix donné.</button>
+              <button class="opt" data-ok="1">les dispositions marginales à payer de chacun, à quantité donnée.</button>
+              <button class="opt" data-ok="0">les revenus des agents qui achètent le bien.</button>
+            </div>
+            <div class="st" id="s1"></div>
+            <div class="fb">Exact : c'est la somme verticale. Pour un bien marchand, chacun choisit sa quantité au même prix ; ici, tous consomment la même quantité et ce sont les dispositions à payer qui diffèrent.</div>
+          </div>
+          <div class="defi" id="d2">
+            <div class="lab"><span class="ic"></span>Défi 3</div>
+            <div>Règle les préférences pour que la souscription volontaire produise exactement la moitié de l'optimum.</div>
+            <div class="st" id="s2"></div>
+            <div class="fb" id="f2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Le lampadaire de l'impasse</h2>
+    <p class="intro">Trois voisins peuvent installer un lampadaire qui éclaire les trois maisons. Décide s'il faut l'installer.</p>
+    <div class="lamp">
+      <div class="card pad">
+        <div class="small" id="lnum"></div>
+        <div class="voisins" id="vois"></div>
+        <p class="cost" id="lcost"></p>
+        <div class="opts" id="lq"><button class="opt" data-v="1">L'installer</button><button class="opt" data-v="0">Ne pas l'installer</button></div>
+        <div class="fbk" id="lfb" hidden aria-live="polite"></div>
+        <div class="row"><button class="btn" id="lnext" hidden>Autre impasse</button></div>
+      </div>
+      <div>
+        <p>Chaque voisin compare seul sa disposition à payer au coût : souvent, aucun ne l'installe. Pourtant le lampadaire éclaire les trois maisons. C'est la <span class="m">somme</span> des dispositions à payer qu'il faut comparer au coût.</p>
+        <p class="small">Qui paie combien est une autre question : c'est l'objet de l'outil suivant.</p>
+        <p class="small" id="lscore"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="exo"></section>
+  <div id="site-pager"></div>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+</div>
+
+<script>
+(() => {
+  const D = Defis(3);
+  const st = { a: [10, 20, 30], c: 1, y: 40 };
+  const XM = 100, YM = 3.5;
+  const svg = $('#ch');
+  const F = Frame(svg, { x1: XM, y1: YM, dx: 10, dy: 0.5, xl: 'Y', yl: 'TMS', fx: v => v, fy: v => fr(v, 1) });
+  const S = () => st.a.reduce((u, v) => u + v, 0);
+  const Ys = () => S() / st.c, Yn = () => Math.max(...st.a) / st.c;
+  const W = y => S() * Math.log(y) - st.c * y;
+
+  function render() {
+    const s = S(), c = st.c, ys = Ys(), yn = Yn(), loss = W(ys) - W(yn);
+    let g = '';
+    if (ys > yn + 1e-9) {
+      let d = `M${F.X(yn)} ${F.Y(c)}`; for (let i = 0; i <= 50; i++) { const x = yn + (ys - yn) * i / 50; d += `L${F.X(x).toFixed(1)} ${F.Y(s / x).toFixed(1)}`; }
+      g += `<path d="${d}Z" fill="${C.brick}" fill-opacity=".25"/>`;
+    }
+    st.a.forEach(a => g += F.curve(x => a / x, a / (YM * 1.2), XM, C.gray, 1.5, 'stroke-dasharray="5 4"', 140));
+    g += F.curve(x => s / x, s / (YM * 1.2), XM, C.navy, 2.8, '', 200) + F.seg(0, c, XM, c, C.brick, 2.4);
+    const y = st.y, sum = s / y;
+    g += F.seg(y, 0, y, YM, C.ink, 1, 'opacity=".25"');
+    let t = st.a.map(a => F.dot(y, a / y, C.gray, 3.5)).join('') + F.dot(y, sum, C.navy, 4.5);
+    t += F.dot(ys, c, C.navy) + F.dot(yn, c, '#fff', 4.5, C.ink);
+    t += `<text class="tag mt" x="${F.X(ys)}" y="${F.Y(0) + 32}" text-anchor="middle" fill="${C.navy}">Y*</text>`;
+    if (Math.abs(ys - yn) > 4) t += `<text class="tag mt" x="${F.X(yn)}" y="${F.Y(0) + 32}" text-anchor="middle" fill="${C.ink}">Y<tspan dy="4" font-size="11">N</tspan></text>`;
+    t += `<text class="tag" x="${F.X(XM) - 4}" y="${F.Y(c) - 8}" text-anchor="end" fill="${C.brick}">TMT = ${fr(c)}</text>`;
+    t += `<text class="tag" x="${F.X(Math.min(XM - 2, s / 1.1))}" y="${F.Y(1.1) - 8}" text-anchor="end" fill="${C.navy}">Σ TMS</text>`;
+    F.draw(g, t);
+
+    $('#nS').innerHTML = `Y* = ${fr(ys)}`;
+    $('#nN').innerHTML = `Y<sup>N</sup> = ${fr(yn)}`;
+    $('#nW').textContent = fr(loss);
+    const top = st.a.indexOf(Math.max(...st.a)) + 1;
+    $('#cond').innerHTML = `Optimum : <span class="m">${st.a.join('/Y + ')}/Y = ${fr(c)}</span>, soit <span class="m">Y* = ${s}/${fr(c)} = ${fr(ys)}</span>. Sur le marché, seul l'agent ${top} achète, jusqu'à ce que <span class="m">TMS<sup>${top}</sup> = TMT</span> : il ignore ce que chaque unité vaut pour les deux autres.`;
+    const diff = sum - c;
+    $('#insp').innerHTML = `<span class="k">Y = ${fr(y)}</span>Une unité de plus vaut ${st.a.map(a => fr(a / y)).join(' + ')} = ${fr(sum)} pour les trois agents et coûte ${fr(c)}. `
+      + (Math.abs(diff) < 0.015 ? 'Les deux sont égaux : c\'est l\'optimum.' : diff > 0 ? 'Il faut produire davantage.' : 'Il faut produire moins.');
+    $('#s0').textContent = `Ligne actuelle : Y = ${fr(y)}.`;
+    ['a1', 'a2', 'a3'].forEach((id, i) => $('#' + id + 'v').textContent = 'a = ' + st.a[i]);
+    $('#ccv').textContent = fr(c);
+  }
+  function checks() {
+    if (Math.abs(st.y - Ys()) <= 0.6) D.win(0, `Exact. En <span class="m">Y* = ${fr(Ys())}</span>, la somme des TMS égale le TMT : c'est la condition de Bowen-Lindahl-Samuelson.`);
+    const mx = Math.max(...st.a), s = S();
+    if (2 * mx === s) D.win(2, `Bien vu. La souscription produit <span class="m">a<sub>max</sub>/c</span> et l'optimum <span class="m">Σa<sub>i</sub>/c</span> : il faut que l'agent le plus intéressé pèse exactement la moitié de la somme. Plus les préférences sont dispersées entre petits contributeurs, plus l'écart est grand.`);
+    else $('#s2').textContent = `Actuellement : Y^N / Y* = ${mx}/${s} = ${fr(mx / s)}.`;
+  }
+  ['a1', 'a2', 'a3'].forEach((id, i) => { const r = $('#' + id); r.value = st.a[i]; r.addEventListener('input', () => { st.a[i] = +r.value; render(); checks(); }); });
+  const cc = $('#cc'); cc.value = st.c; cc.addEventListener('input', () => { st.c = +cc.value; render(); checks(); });
+  const yi = $('#yi'); yi.value = st.y;
+  const setY = y => { st.y = Math.max(1, Math.min(XM, Math.round(y * 2) / 2)); yi.value = st.y; render(); checks(); };
+  yi.addEventListener('input', () => setY(+yi.value));
+  drag(svg, F, p => setY(p.x));
+  document.querySelectorAll('#q1 .opt').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ok === '1') { document.querySelectorAll('#q1 .opt').forEach(o => o.disabled = true); b.classList.add('right'); $('#s1').textContent = ''; D.win(1); }
+    else { b.classList.add('wrong'); b.disabled = true; $('#s1').textContent = 'Non : pour un bien collectif, tous consomment la même quantité.'; }
+  }));
+
+  /* Lampadaire */
+  let L, n = 0, ok = 0;
+  function newLamp() {
+    for (;;) { const d = [rnd(2, 12) * 5, rnd(2, 12) * 5, rnd(2, 12) * 5], K = rnd(6, 16) * 10; if (Math.max(...d) < K || Math.random() < .2) { L = { d, K }; break; } }
+    n++;
+    $('#lnum').textContent = `Impasse n° ${n}`;
+    $('#vois').innerHTML = L.d.map((v, i) => `<div class="voisin"><div class="h">Voisin ${i + 1} paierait jusqu'à</div><div class="v">${v} €</div></div>`).join('');
+    $('#lcost').textContent = `Le lampadaire coûte ${L.K} €.`;
+    document.querySelectorAll('#lq .opt').forEach(o => { o.disabled = false; o.className = 'opt'; });
+    $('#lfb').hidden = true; $('#lnext').hidden = true;
+  }
+  document.querySelectorAll('#lq .opt').forEach(b => b.addEventListener('click', () => {
+    const s = L.d[0] + L.d[1] + L.d[2], good = s >= L.K ? '1' : '0', right = b.dataset.v === good, mx = Math.max(...L.d);
+    document.querySelectorAll('#lq .opt').forEach(o => { o.disabled = true; if (o.dataset.v === good) o.classList.add('right'); });
+    if (!right) b.classList.add('wrong'); else ok++;
+    const f = $('#lfb'); f.hidden = false; f.className = 'fbk ' + (right ? 'ok' : 'ko');
+    let msg = `La somme des dispositions à payer vaut ${L.d.join(' + ')} = ${s} €, ${s >= L.K ? 'au moins' : 'moins que'} le coût de ${L.K} €. `;
+    if (s >= L.K) {
+      const sh = L.d.map(v => v * L.K / s);
+      msg += `L'installer améliore la situation collective : par exemple, avec des contributions proportionnelles (${sh.map(v => fr(v, 0)).join(', ')} €), chacun y gagne. `;
+      msg += mx >= L.K ? `Ici, le voisin ${L.d.indexOf(mx) + 1} l'installerait même seul.` : `Pourtant aucun voisin ne l'installerait seul : le plus intéressé perdrait ${L.K - mx} €.`;
+    } else msg += 'Même ensemble, ils perdraient à l\'installer.';
+    f.innerHTML = msg;
+    $('#lnext').hidden = false;
+    $('#lscore').textContent = `${ok} bonne${ok > 1 ? 's' : ''} décision${ok > 1 ? 's' : ''} sur ${n}.`;
+  }));
+  $('#lnext').addEventListener('click', newLamp);
+
+  render(); newLamp();
+})();
+Exercice('#exo', GEN.bls.gen);
+</script>
+</body>
+</html>

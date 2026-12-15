@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Lexique – Outils interactifs, microéconomie LSO2</title>
+<title>Lexique – Microéconomie LSO2</title>
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
@@ -36,7 +36,6 @@ dl{margin:0}
   <header class="top">
     <div>
       <h1>Lexique</h1>
-      <p class="lede">Les définitions des notions des deux chapitres, avec un lien vers l'outil qui les met en jeu.</p>
     </div>
   </header>
 
@@ -46,12 +45,13 @@ dl{margin:0}
       <button class="chip" data-ch="0" aria-pressed="true">Tout</button>
       <button class="chip" data-ch="1" aria-pressed="false">Chapitre 1</button>
       <button class="chip" data-ch="2" aria-pressed="false">Chapitre 2</button>
+      <button class="chip" data-ch="3" aria-pressed="false">Chapitre 3</button>
     </div>
   </div>
   <nav class="letters" id="letters" aria-label="Lettres"></nav>
   <div id="list"></div>
 
-  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Outils interactifs, microéconomie LSO2. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
 </div>
 
 <script>
@@ -104,6 +104,21 @@ const LEX = [
 ['Marché de droits à polluer', 2, `Marché où chaque unité polluante exige un droit, échangé au prix ${m('p<sub>E</sub>')}. À l'équilibre, ${m('p<sub>E</sub> = Cm<sup>e</sup>(q̄<sub>1</sub>)')} et le pollueur égalise ${m('p = Cm<sub>1</sub><sup>p</sup> + p<sub>E</sub>')}.`, 'ch2-coase.html'],
 ['Théorème de Coase', 2, `L'attribution des droits de propriété et la nature du contrat entre les parties sont sans effet sur l'allocation optimale, sous l'hypothèse de coûts de transaction négligeables. Seule la répartition des gains dépend de l'attribution.`, 'ch2-coase.html'],
 ['Coûts de transaction', 2, `Coûts de la négociation, de la rédaction des contrats et de leur contrôle. Quand ils sont élevés, des échanges avantageux n'ont pas lieu et l'attribution des droits détermine l'allocation.`, 'ch2-coase.html'],
+['Bien rival', 3, `Bien dont la consommation par un agent empêche la consommation par un autre, comme un stylo.`, 'ch3-typologie.html'],
+['Bien exclusif', 3, `Bien dont on peut interdire la consommation à un agent, en général en lui faisant payer un prix.`, 'ch3-typologie.html'],
+['Bien collectif pur', 3, `Bien non rival et non exclusif : tous les agents consomment la même quantité ${m('Y')}, et aucun ne peut en être écarté. Exemples : défense nationale, éclairage public.`, 'ch3-typologie.html'],
+['Bien commun', 3, `Bien rival et non exclusif, comme les bancs de poissons. Il est exposé à la surexploitation.`, 'ch3-typologie.html'],
+['Bien de club', 3, `Bien non rival et exclusif, comme une autoroute à péage ou une chaîne cryptée. Il peut être financé par un droit d'accès.`, 'ch3-typologie.html'],
+['Bien public', 3, `Bien dont la production est assurée par une personne publique. La distinction porte sur le producteur, et non sur la rivalité ou l'exclusion.`, 'ch3-typologie.html'],
+['Passager clandestin', 3, `Agent qui profite d'un bien collectif sans contribuer à son financement (free rider). Ce comportement conduit à la non-révélation des préférences.`, 'ch3-typologie.html'],
+['Disposition marginale à payer', 3, `Quantité de bien marchand qu'un agent est prêt à céder pour une unité de bien collectif en plus : ${m('TMS<sup>i</sup><sub>X→Y</sub>')}.`, 'ch3-bls.html'],
+['Condition de Bowen-Lindahl-Samuelson', 3, `Condition d'optimalité de la production d'un bien collectif : ${m('Σ<sub>i</sub> TMS<sup>i</sup><sub>X→Y</sub> = TMT<sub>X→Y</sub>')}. Elle dit combien produire, pas comment financer.`, 'ch3-bls.html'],
+['Somme verticale', 3, `Agrégation des demandes d'un bien collectif : à quantité donnée, on additionne les dispositions marginales à payer.`, 'ch3-bls.html'],
+['Équilibre de Lindahl', 3, `Système de prix individualisés tel que tous les agents demandent la même quantité de bien collectif et que la somme des prix couvre son prix : ${m('Σ p<sup>i</sup><sub>Y</sub> = p<sub>Y</sub>')}. C'est un optimum de Pareto, si les préférences sont connues.`, 'ch3-financement.html'],
+['Souscription volontaire', 3, `Financement par des contributions librement choisies, celles des autres étant tenues pour données. L'équilibre de Nash sous-produit le bien collectif.`, 'ch3-financement.html'],
+['Vote de Bowen', 3, `Choix de la quantité de bien collectif à la majorité, avec un financement égalitaire. Chaque agent préfère la quantité où ${m('TMS<sup>i</sup> = Cm/n')}.`, 'ch3-financement.html'],
+['Électeur médian', 3, `Théorème de Black : si les préférences sont unimodales et le nombre d'électeurs impair, la majorité retient la quantité préférée de l'électeur médian. Elle n'est optimale que si le médian a les préférences du moyen.`, 'ch3-financement.html'],
+['Jeu du bien public', 3, `Expérience de laboratoire : chaque joueur verse une part de sa dotation dans un pot commun, multiplié puis partagé. Ne rien verser est dominant ; en pratique, les contributions démarrent à 40-60 % et baissent au fil des tours.`, 'ch3-jeu.html'],
 ];
 (() => {
   const titre = f => SITE.chapitres.flatMap(c => c.pages).find(p => p[0] === f)[1];

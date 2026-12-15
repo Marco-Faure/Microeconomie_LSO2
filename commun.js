@@ -1,30 +1,39 @@
 /* Outils interactifs, microéconomie LSO2 — © 2026 Marc-Antoine Faure Colonna d'Istria
    Fichier commun à toutes les pages : plan du site, menu, outils partagés.
-   Pour ajouter un outil ou un chapitre, il suffit de compléter SITE ci-dessous
-   et de téléverser la nouvelle page avec ce fichier. */
+   Pour ajouter un outil ou un chapitre, compléter SITE ci-dessous, déposer la page à la racine
+   et ajouter sa fiche dans fiches.html. */
 
 const SITE = {
-  titre: 'Outils interactifs, microéconomie LSO2',
+  titre: 'Microéconomie LSO2',
   auteur: "© 2026 Marc-Antoine Faure Colonna d'Istria",
   chapitres: [
     { id: 'ch1', n: 1, titre: 'Équilibres et optimalités', pages: [
-      // [fichier, titre court, notion du cours, durée en minutes]
-      ['surplus.html', 'Surplus et perte sèche', 'Les surplus et la perte sèche', 15],
-      ['edgeworth.html', "Boîte d'Edgeworth", "L'équilibre général et les théorèmes du bien-être", 20],
-      ['pareto.html', 'Optimum de Pareto', "L'optimum de Pareto", 10],
-      ['fiscalite.html', 'Incidence fiscale', 'La fiscalité et son incidence', 15],
-      ['dilemme-prisonnier.html', 'Dilemme du prisonnier', 'Théorie des jeux : le dilemme du prisonnier', 15] ] },
+      // [fichier, titre court, ancre de la fiche]
+      ['surplus.html', 'Surplus et perte sèche', 'surplus'],
+      ['edgeworth.html', "Boîte d'Edgeworth", 'edgeworth'],
+      ['pareto.html', 'Optimum de Pareto', 'pareto'],
+      ['fiscalite.html', 'Incidence fiscale', 'fiscalite'],
+      ['dilemme-prisonnier.html', 'Dilemme du prisonnier', 'nash'] ] },
     { id: 'ch2', n: 2, titre: 'Les effets externes', pages: [
-      ['ch2-externalites.html', 'Coût privé, coût social', 'Effet externe, coût privé et coût social', 10],
-      ['ch2-pigou.html', 'Taxe et subvention', 'Logique interventionniste : taxe pigouvienne, subvention, transferts forfaitaires', 15],
-      ['ch2-fusion.html', 'Fusion et profit joint', 'Logique transformatrice : fusion et internalisation', 15],
-      ['ch2-coase.html', 'Droits de propriété', 'Logique transformatrice : droits de propriété et théorème de Coase', 15] ] }
+      ['ch2-externalites.html', 'Coût privé, coût social', 'externalites'],
+      ['ch2-pigou.html', 'Taxe et subvention', 'pigou'],
+      ['ch2-fusion.html', 'Fusion', 'fusion'],
+      ['ch2-coase.html', 'Droits de propriété', 'coase'] ] },
+    { id: 'ch3', n: 3, titre: 'Les biens collectifs', pages: [
+      ['ch3-typologie.html', 'Rivalité et exclusion', 'typologie'],
+      ['ch3-bls.html', 'Production optimale', 'bls'],
+      ['ch3-financement.html', 'Financement', 'financement'],
+      ['ch3-jeu.html', 'Jeu du bien public', 'financement'] ] }
   ],
-  reviser: { id: 'reviser', titre: 'Réviser', pages: [
+  reviser: { titre: 'Réviser', pages: [
       ['cartes.html', 'Cartes et QCM'],
       ['exercices.html', "Générateur d'exercices"],
       ['lexique.html', 'Lexique'] ] }
 };
+SITE.groupes = [
+  { titre: 'Fiches', pages: SITE.chapitres.map(c => [`fiches.html#${c.id}`, `Chapitre ${c.n}`]) },
+  ...SITE.chapitres.map(c => ({ titre: `Chapitre ${c.n}`, pages: c.pages })),
+  SITE.reviser ];
 
 /* ---------- Mesure d'audience anonyme ---------- */
 (() => {
@@ -38,38 +47,49 @@ const SITE = {
 /* ---------- Menu et navigation ---------- */
 const PAGE = (location.pathname.split('/').pop() || 'index.html');
 function siteNav() {
-  const R = SITE.reviser, rev = R.pages.some(p => p[0] === PAGE);
-  const ch = rev ? R : SITE.chapitres.find(c => c.pages.some(p => p[0] === PAGE));
-  const chs = SITE.chapitres.map(c => `<a href="index.html#${c.id}"${ch === c ? ' aria-current="true"' : ''}>Chapitre ${c.n}</a>`).join('')
-    + `<a href="${R.pages[0][0]}"${rev ? ' aria-current="true"' : ''}>${R.titre}</a>`;
-  let h = `<nav class="site" aria-label="Site"><a class="home" href="index.html"><b>${SITE.titre}</b><span>${SITE.auteur}</span></a><div class="chs">${chs}</div></nav>`;
-  if (ch) h += `<nav class="subnav" aria-label="${ch.n ? 'Outils du chapitre ' + ch.n : ch.titre}"><span class="chl">${ch.n ? 'Chapitre ' + ch.n + ' · ' : ''}${ch.titre}</span>`
-    + ch.pages.map(p => `<a href="${p[0]}"${p[0] === PAGE ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>';
-  else h += '<div style="height:20px"></div>';
+  const G = SITE.groupes, cur = G.find(g => g.pages.some(p => p[0].split('#')[0] === PAGE));
+  let h = `<nav class="site" aria-label="Site"><a class="home" href="index.html">${SITE.titre}</a><div class="chs">`
+    + G.map(g => `<a href="${g.pages[0][0]}"${g === cur ? ' aria-current="true"' : ''}>${g.titre}</a>`).join('') + '</div></nav>';
+  if (cur && cur.pages.length > 1) h += `<nav class="subnav" aria-label="${cur.titre}">` + cur.pages.map(p => `<a href="${p[0]}"${p[0] === PAGE ? ' aria-current="page"' : ''}>${p[1]}</a>`).join('') + '</nav>';
   return h;
 }
 function sitePager() {
   const all = SITE.chapitres.flatMap(c => c.pages.map(p => [...p, c]));
   const i = all.findIndex(p => p[0] === PAGE); if (i < 0) return '';
-  const cur = all[i][2]; let s = '<nav class="pager" aria-label="Outil précédent ou suivant">';
-  if (i > 0) { const [f, t, c] = all[i - 1]; s += `<a class="prev" href="${f}"><small>← Précédent${c !== cur ? ' · Chapitre ' + c.n : ''}</small><b>${t}</b></a>`; }
-  if (i < all.length - 1) { const [f, t, c] = all[i + 1]; s += `<a class="next" href="${f}"><small>${c !== cur ? 'Chapitre ' + c.n + ' · ' : ''}Suivant →</small><b>${t}</b></a>`; }
+  const cur = all[i][3]; let s = '<nav class="pager" aria-label="Outil précédent ou suivant">';
+  if (i > 0) { const [f, t, , c] = all[i - 1]; s += `<a class="prev" href="${f}"><small>← ${c !== cur ? 'Chapitre ' + c.n : 'Précédent'}</small>${t}</a>`; }
+  if (i < all.length - 1) { const [f, t, , c] = all[i + 1]; s += `<a class="next" href="${f}"><small>${c !== cur ? 'Chapitre ' + c.n : 'Suivant'} →</small>${t}</a>`; }
   return s + '</nav>';
 }
 function siteFill() {
   const n = document.getElementById('site-nav'); if (n) n.outerHTML = siteNav();
   const p = document.getElementById('site-pager'); if (p) p.outerHTML = sitePager();
-  const all = SITE.chapitres.flatMap(c => c.pages);
-  // En-tête d'un outil : notion du cours et durée
-  const me = all.find(x => x[0] === PAGE), h = document.querySelector('header.top > div');
-  if (me && h && !h.querySelector('.kicker')) h.insertAdjacentHTML('afterbegin', `<p class="kicker"><span>Notion du cours : ${me[2]}</span><span>Environ ${me[3]} min</span></p>`);
-  // Accueil : durée de chaque outil
-  document.querySelectorAll('.tool a[href]').forEach(a => {
-    const x = all.find(y => y[0] === a.getAttribute('href')), i = a.querySelector('.idx');
-    if (x && i && !i.dataset.d) { i.dataset.d = 1; i.textContent += ` · ${x[3]} min`; }
-  });
+  // Lien vers la fiche de cours, sous le titre de chaque outil
+  const me = SITE.chapitres.flatMap(c => c.pages).find(x => x[0] === PAGE), lede = document.querySelector('header.top h1');
+  if (me && lede && !document.querySelector('.fiche-lien')) lede.insertAdjacentHTML('afterend', `<p class="fiche-p"><a class="fiche-lien" href="fiches.html#${me[2]}">Fiche de cours</a></p>`);
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteFill); else siteFill();
+/* ---------- Thème de Noël : du 1er décembre au 6 janvier, puis il disparaît seul ---------- */
+const NOEL = (() => { const d = new Date(), m = d.getMonth(), j = d.getDate(); return m === 11 || (m === 0 && j <= 6); })();
+function noel() {
+  if (!NOEL) return;
+  document.documentElement.classList.add('noel');
+  const hero = document.querySelector('.hero');
+  if (!hero || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv = document.createElement('canvas'); cv.className = 'neige'; cv.setAttribute('aria-hidden', 'true');
+  hero.style.position = 'relative'; hero.prepend(cv);
+  const ctx = cv.getContext('2d'); let W, H, dpr;
+  const fit = () => { dpr = window.devicePixelRatio || 1; W = hero.clientWidth; H = hero.clientHeight; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); };
+  fit(); window.addEventListener('resize', fit);
+  const F = Array.from({ length: 46 }, () => ({ x: Math.random(), y: Math.random(), r: 1 + Math.random() * 2.2, v: 0.15 + Math.random() * 0.35, p: Math.random() * 6.28 }));
+  (function loop(t) {
+    ctx.clearRect(0, 0, W, H); ctx.fillStyle = 'rgba(163,169,179,.55)';
+    F.forEach(f => { f.y += f.v / H * 1.6; if (f.y > 1.02) { f.y = -0.02; f.x = Math.random(); } const x = f.x * W + Math.sin(t / 1600 + f.p) * 8; ctx.beginPath(); ctx.arc(x, f.y * H, f.r, 0, 6.29); ctx.fill(); });
+    requestAnimationFrame(loop);
+  })(0);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', noel); else noel();
+
 
 /* ---------- Outils partagés ---------- */
 const C = { navy:'#006EB8', brick:'#B6321C', forest:'#009B55', ink:'#1A2130', muted:'#5B6372', faint:'#A3A9B3', gray:'#8A909B' };

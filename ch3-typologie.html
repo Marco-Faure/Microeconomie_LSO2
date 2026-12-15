@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Rivalité et exclusion – Microéconomie LSO2</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.game{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.ex{font-family:var(--serif);font-size:1.35rem;line-height:1.35;margin:4px 0 16px;min-height:3.6em}
+.q2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.q2 .k{font-size:.8rem;color:var(--muted);margin-bottom:6px}
+.q2 .opts{grid-template-columns:1fr 1fr}
+.q2 .opt{text-align:center}
+.prog{display:flex;gap:4px;margin:0 0 10px}
+.prog i{flex:1;height:4px;border-radius:2px;background:var(--line)}
+.prog i.ok{background:var(--ok)}.prog i.ko{background:var(--ko)}.prog i.cur{background:var(--ink)}
+.mat{display:grid;grid-template-columns:auto 1fr 1fr;border-top:1px solid var(--line)}
+.mat > *{padding:10px 12px;border-bottom:1px solid var(--line)}
+.mat .h{font-size:.8rem;color:var(--muted);text-align:left}
+.mat .r{font-size:.8rem;color:var(--muted)}
+.mat .cell{border-left:1px solid var(--line);min-height:120px}
+.mat .cell b{display:block;font-family:var(--serif);font-weight:600;font-size:1.05rem;margin-bottom:4px}
+.mat .cell span{display:block;font-size:.84rem;color:#3A4150;padding:2px 0 2px 8px;border-left:2px solid var(--ok);margin:3px 0}
+.mat .cell span.ko{border-left-color:var(--ko)}
+.mat .cell.on{background:var(--soft)}
+@media (max-width:880px){.game{grid-template-columns:1fr}}
+@media (max-width:480px){.q2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Rivalité et exclusion</h1>
+    </div>
+    <div class="side">
+      <div class="score"><span id="scoreTxt"></span><span class="dots" id="dots"></span></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="game">
+      <div class="card pad">
+        <div class="prog" id="prog"></div>
+        <div class="small" id="gnum"></div>
+        <p class="ex" id="gex"></p>
+        <div class="q2">
+          <div><div class="k">Rival ?</div><div class="opts" id="qr"><button class="opt" data-v="1">Oui</button><button class="opt" data-v="0">Non</button></div></div>
+          <div><div class="k">Exclusif ?</div><div class="opts" id="qe"><button class="opt" data-v="1">Oui</button><button class="opt" data-v="0">Non</button></div></div>
+        </div>
+        <div class="fbk" id="gfb" hidden aria-live="polite"></div>
+        <div class="row"><button class="btn" id="gnext" hidden>Bien suivant</button></div>
+      </div>
+      <div>
+        <div class="mat" id="mat">
+          <span></span><span class="h">Exclusif</span><span class="h">Non exclusif</span>
+          <span class="r">Rival</span><div class="cell" id="c11"><b>Biens marchands</b></div><div class="cell" id="c10"><b>Biens communs</b></div>
+          <span class="r">Non rival</span><div class="cell" id="c01"><b>Biens de club</b></div><div class="cell" id="c00"><b>Biens collectifs purs</b></div>
+        </div>
+        <p class="small" style="margin-top:8px">Typologie de Samuelson (1954). Le classement dépend souvent de l'encombrement et de la technologie.</p>
+        <div class="defis">
+          <div class="defi" id="d0">
+            <div class="lab"><span class="ic"></span>Défi 1</div>
+            <div>Classe au moins 7 biens sur 8 sans erreur sur aucun des deux critères.</div>
+            <div class="st" id="s0"></div>
+            <div class="fb"><b>Bien classé.</b> Les deux critères sont indépendants : un bien non rival peut être exclusif (club), un bien rival peut être non exclusif (commun).</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>Ce que change une institution</h2>
+    <p class="intro">Le même bien peut changer de case quand une technologie ou une règle rend l'exclusion possible.</p>
+    <div class="stage">
+      <div class="defis" style="margin-top:0">
+        <div class="defi" id="d1">
+          <div class="lab"><span class="ic"></span>Défi 2</div>
+          <div>Aux XVIII<sup>e</sup> et XIX<sup>e</sup> siècles, des phares anglais privés sont financés par des droits perçus dans les ports, selon le tonnage du navire. Que devient le phare ?</div>
+          <div class="opts" id="q1" style="margin-top:10px">
+            <button class="opt" data-ok="0">Il reste un bien collectif pur : la lumière est visible par tous.</button>
+            <button class="opt" data-ok="1">Il se rapproche d'un bien de club : payer conditionne l'accès au port.</button>
+            <button class="opt" data-ok="0">Il devient un bien commun : les navires se gênent entre eux.</button>
+          </div>
+          <div class="st" id="s1"></div>
+          <div class="fb"><b>Exact.</b> La lumière reste non rivale, mais le paiement est lié à l'entrée au port : l'exclusion devient possible. Coase (1974) en tire que la place d'un bien dans la typologie dépend des institutions. Les navires qui longent la côte sans escale restent passagers clandestins.</div>
+        </div>
+        <div class="defi" id="d2">
+          <div class="lab"><span class="ic"></span>Défi 3</div>
+          <div>Une radio FM privée, financée par la publicité, est…</div>
+          <div class="opts" id="q2" style="margin-top:10px">
+            <button class="opt" data-ok="0">un bien public, puisque tout le monde l'écoute gratuitement.</button>
+            <button class="opt" data-ok="1">un bien collectif produit par une personne privée.</button>
+            <button class="opt" data-ok="0">un bien de club, puisqu'il faut un poste de radio.</button>
+          </div>
+          <div class="st" id="s2"></div>
+          <div class="fb"><b>Exact.</b> Collectif ou marchand dépend du bien (rivalité, exclusion). Public ou privé dépend de celui qui organise la production. Les deux distinctions se croisent.</div>
+        </div>
+      </div>
+      <div>
+        <div class="tw"><table class="t"><tr><th></th><th style="text-align:left">Bien collectif</th><th style="text-align:left">Bien marchand</th></tr>
+          <tr><td>Production publique</td><td style="text-align:left">défense nationale</td><td style="text-align:left">consultation à l'hôpital public</td></tr>
+          <tr><td>Production privée</td><td style="text-align:left">radio FM privée</td><td style="text-align:left">stylo</td></tr></table></div>
+        <p class="small">Le marché organise mal la production des biens collectifs, d'où l'usage courant de l'expression « bien public ».</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-pager"></div>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+</div>
+
+<script>
+(() => {
+  const D = Defis(3);
+  // [bien, rival, exclusif, explication]
+  const B = [
+    ['Un stylo', 1, 1, 'Celui qui l\'utilise en prive les autres, et il faut l\'acheter pour l\'avoir.'],
+    ['Une baguette de pain', 1, 1, 'Mangée par l\'un, elle ne l\'est pas par l\'autre ; le boulanger ne la donne pas.'],
+    ['Les bancs de morue au large de Terre-Neuve', 1, 0, 'Un poisson pêché manque aux autres navires, mais on ne peut pas fermer l\'océan. Surpêchée, la pêche a été interdite en 1992.'],
+    ['Le thon rouge de Méditerranée', 1, 0, 'Rival et difficile à exclure : on le gère par des quotas de pêche, faute de pouvoir exclure par le prix.'],
+    ['Un pâturage communal ouvert à tous les troupeaux', 1, 0, 'L\'herbe broutée par un troupeau manque aux autres, et rien n\'empêche d\'y mener ses bêtes : risque de surexploitation.'],
+    ['Le boulevard périphérique à 8 h un jour de semaine', 1, 0, 'Saturé, chaque voiture ralentit les autres ; l\'accès reste libre et gratuit.'],
+    ['Une autoroute à péage peu fréquentée', 0, 1, 'Un véhicule de plus ne gêne pas les autres, mais la barrière de péage exclut qui ne paie pas.'],
+    ['Un film sur une plateforme de streaming par abonnement', 0, 1, 'Un abonné de plus ne prive personne, mais il faut payer l\'abonnement.'],
+    ['Une chaîne cryptée regardée avec un décodeur', 0, 1, 'Le décodeur rend l\'exclusion possible : le programme devient un bien de club.'],
+    ['Un cours magistral dans un amphithéâtre à moitié vide', 0, 1, 'Un étudiant de plus ne gêne pas tant qu\'il reste des places ; l\'inscription conditionne l\'accès.'],
+    ['Le journal de France 2, diffusé sur la TNT', 0, 0, 'Tout foyer équipé d\'une antenne le capte, sans gêner les autres. D\'où un financement par l\'impôt.'],
+    ['La défense nationale', 0, 0, 'Elle protège chaque habitant sans réduire la protection des autres, et on ne peut en écarter personne.'],
+    ['L\'éclairage public d\'une rue', 0, 0, 'Un passant de plus ne retire rien à la lumière, et on ne peut pas éclairer seulement ceux qui paient.'],
+    ['Le feu d\'artifice municipal du 14 juillet', 0, 0, 'Un spectateur de plus ne gâche rien, et la mairie ne peut pas faire payer chaque personne qui regarde le ciel.'],
+    ['L\'immunité collective contre la rougeole', 0, 0, 'La protection dont profite un non-vacciné ne réduit pas celle des autres, et on ne peut pas l\'en priver. Il est passager clandestin.'],
+    ['La correction d\'une faille de sécurité de Linux', 0, 0, 'Elle profite à tous les utilisateurs du logiciel libre, qui ne rémunèrent pas le développeur.']
+  ];
+  const CAT = { '11': 'bien marchand', '10': 'bien commun', '01': 'bien de club', '00': 'bien collectif pur' };
+  let order, gi, res, ans;
+  function newGame() {
+    order = [...B.keys()].sort(() => Math.random() - .5).slice(0, 8); gi = 0; res = [];
+    ['c11', 'c10', 'c01', 'c00'].forEach(id => { const c = $('#' + id); c.querySelectorAll('span').forEach(s => s.remove()); });
+    show();
+  }
+  function prog() { $('#prog').innerHTML = order.map((_, i) => `<i class="${i < res.length ? (res[i] ? 'ok' : 'ko') : i === gi ? 'cur' : ''}"></i>`).join(''); }
+  function show() {
+    const b = B[order[gi]]; ans = {};
+    $('#gnum').textContent = `Bien ${gi + 1} sur ${order.length}`; $('#gex').textContent = b[0];
+    document.querySelectorAll('#qr .opt, #qe .opt').forEach(o => { o.disabled = false; o.className = 'opt'; });
+    document.querySelectorAll('.mat .cell').forEach(c => c.classList.remove('on'));
+    $('#gfb').hidden = true; $('#gnext').hidden = true; prog();
+  }
+  function pick(which, btn) {
+    if (ans[which] != null) return;
+    ans[which] = +btn.dataset.v;
+    document.querySelectorAll(`#q${which} .opt`).forEach(o => { o.disabled = true; if (o === btn) o.className = 'opt'; });
+    btn.style.borderColor = 'var(--ink)';
+    if (ans.r == null || ans.e == null) return;
+    const b = B[order[gi]], okR = ans.r === b[1], okE = ans.e === b[2], ok = okR && okE;
+    [['r', b[1]], ['e', b[2]]].forEach(([w, v]) => document.querySelectorAll(`#q${w} .opt`).forEach(o => {
+      o.style.borderColor = ''; if (+o.dataset.v === v) o.classList.add('right'); else if (ans[w] !== v) o.classList.add('wrong');
+    }));
+    res.push(ok);
+    const key = `${b[1]}${b[2]}`, cell = $('#c' + key); cell.classList.add('on');
+    const tag = document.createElement('span'); if (!ok) tag.className = 'ko'; tag.textContent = b[0]; cell.appendChild(tag);
+    const fb = $('#gfb'); fb.hidden = false; fb.className = 'fbk ' + (ok ? 'ok' : 'ko');
+    fb.innerHTML = `${ok ? 'Exact' : 'Non'} : ${CAT[key]}. ${b[3]}`;
+    prog();
+    const n = $('#gnext'); n.hidden = false;
+    if (gi === order.length - 1) {
+      const sc = res.filter(Boolean).length;
+      fb.innerHTML += `<div style="margin-top:8px">Score : ${sc} sur ${order.length}.</div>`;
+      n.textContent = 'Recommencer';
+      if (sc >= 7) D.win(0); else $('#s0').textContent = `Score : ${sc} sur 8. Il en faut 7 : recommence.`;
+    } else n.textContent = 'Bien suivant';
+  }
+  document.querySelectorAll('#qr .opt').forEach(b => b.addEventListener('click', () => pick('r', b)));
+  document.querySelectorAll('#qe .opt').forEach(b => b.addEventListener('click', () => pick('e', b)));
+  $('#gnext').addEventListener('click', () => { if (gi === order.length - 1) newGame(); else { gi++; show(); } });
+
+  const qcm = (sel, i, hint) => document.querySelectorAll(sel + ' .opt').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ok === '1') { document.querySelectorAll(sel + ' .opt').forEach(o => o.disabled = true); b.classList.add('right'); $('#s' + i).textContent = ''; D.win(i); }
+    else { b.classList.add('wrong'); b.disabled = true; $('#s' + i).textContent = hint; }
+  }));
+  qcm('#q1', 1, 'Non : demande-toi si l\'on peut maintenant écarter un navire qui ne paie pas.');
+  qcm('#q2', 2, 'Non : sépare la nature du bien et l\'identité du producteur.');
+  newGame();
+})();
+</script>
+</body>
+</html>

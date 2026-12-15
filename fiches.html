@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fiches – Microéconomie LSO2</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.chap-t{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:48px 0 0;scroll-margin-top:12px}
+.fiche{max-width:820px;padding-top:26px;margin-bottom:26px;border-top:1px solid var(--line);scroll-margin-top:12px}
+.chap-t + .fiche{border-top:none;padding-top:10px}
+.fiche h2{display:flex;align-items:baseline;gap:14px}
+.fiche h2 .num{color:var(--muted);font-weight:400}
+.fiche h3{font-family:var(--sans);font-size:.8rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:24px 0 8px}
+.defs{display:grid;grid-template-columns:minmax(140px,210px) minmax(0,1fr);margin:0}
+.defs dt,.defs dd{padding:7px 0;border-bottom:1px solid var(--line);margin:0}
+.defs dt{padding-right:16px}
+.defs dd{color:#3A4150}
+.forms{list-style:none;margin:0;padding:0}
+.forms li{padding:4px 0}
+.meth p{margin:10px 0 2px}
+.meth ol,.pieges{margin:0;padding-left:20px;color:#3A4150}
+.meth li,.pieges li{margin:3px 0}
+.go{margin:18px 0 0;font-size:.92rem}
+table.t.typo td,table.t.typo th{text-align:left}
+@media (max-width:640px){.defs{grid-template-columns:1fr}.defs dt{border-bottom:none;padding-bottom:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Fiches</h1>
+    </div>
+  </header>
+
+  <h2 class="chap-t" id="ch1">Chapitre 1 · Équilibres et optimalités</h2>
+
+  <section class="fiche" id="surplus">
+    <h2><span class="num">1.1</span>Surplus et perte sèche</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Surplus du consommateur</dt><dd>Évaluation monétaire de la satisfaction que les acheteurs retirent de l'échange : l'écart entre le prix maximum qu'ils sont prêts à payer et le prix de marché.</dd>
+      <dt>Surplus du producteur</dt><dd>Écart entre le prix de marché et le prix minimum auquel les vendeurs acceptent de vendre.</dd>
+      <dt>Perte sèche</dt><dd>Surplus total perdu par rapport à l'équilibre : le gain des échanges avantageux qui n'ont plus lieu.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms">
+      <li><span class="m">S<sub>cons</sub> = (p<sub>max</sub> − p*) × q* / 2</span></li>
+      <li><span class="m">S<sub>prod</sub> = (p* − p<sub>min</sub>) × q* / 2</span></li>
+      <li><span class="m">SP = π + CF</span></li>
+    </ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Mesurer l'effet d'un prix plafond</p><ol><li>Vérifier qu'il est contraignant : <span class="m">p̄ &lt; p*</span>.</li><li>La quantité échangée est la plus petite des deux : ici l'offre <span class="m">O(p̄)</span>.</li><li>La perte sèche est le triangle entre la demande et l'offre, de cette quantité à <span class="m">q*</span>.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Le surplus du producteur n'est pas le profit.</li><li>La perte sèche se mesure entre la quantité échangée et <span class="m">q*</span>, pas depuis 0.</li><li>Un prix plafond au-dessus de <span class="m">p*</span>, ou un prix plancher en dessous, ne change rien.</li></ul>
+    <p class="go"><a href="surplus.html">Outil : surplus et perte sèche</a></p>
+  </section>
+
+  <section class="fiche" id="edgeworth">
+    <h2><span class="num">1.2</span>Boîte d'Edgeworth</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Optimum de Pareto</dt><dd>Allocation où l'on ne peut améliorer la situation d'un agent sans détériorer celle de l'autre. Dans la boîte, les courbes d'indifférence y sont tangentes.</dd>
+      <dt>Courbe des contrats</dt><dd>Ensemble des optima de Pareto de la boîte. La partie que les deux agents préfèrent à leur dotation est le noyau.</dd>
+      <dt>Théorèmes du bien-être</dt><dd>Premier : tout équilibre concurrentiel est un optimum de Pareto. Second : tout optimum est atteignable comme équilibre, après redistribution forfaitaire des dotations.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms">
+      <li><span class="m">TMS<sub>2→1</sub> = Um<sub>1</sub> / Um<sub>2</sub></span></li>
+      <li>Optimum : <span class="m">TMS<sup>A</sup><sub>2→1</sub> = TMS<sup>B</sup><sub>2→1</sub></span></li>
+      <li>Équilibre : <span class="m">TMS<sup>A</sup> = TMS<sup>B</sup> = p<sub>1</sub> / p<sub>2</sub></span></li>
+    </ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Calculer l'équilibre général d'échange</p><ol><li>Fixer un bien comme numéraire, par exemple <span class="m">p<sub>2</sub> = 1</span>.</li><li>Écrire la demande de chaque agent, avec pour revenu la valeur de sa dotation.</li><li>Équilibrer un marché : la loi de Walras équilibre l'autre.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li><span class="m">TMS<sup>A</sup> = TMS<sup>B</sup></span> ne suffit pas pour que le marché atteigne cet optimum : la droite de prix doit aussi passer par la dotation.</li><li>Un optimum de Pareto peut être très inégal.</li></ul>
+    <p class="go"><a href="edgeworth.html">Outil : boîte d'Edgeworth</a></p>
+  </section>
+
+  <section class="fiche" id="pareto">
+    <h2><span class="num">1.3</span>Optimum de Pareto</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Pareto-dominance</dt><dd><span class="m">X</span> Pareto-domine <span class="m">Y</span> si personne n'est moins bien en <span class="m">X</span> qu'en <span class="m">Y</span> et si au moins un agent y est strictement mieux.</dd>
+      <dt>Optimum de Pareto</dt><dd>Issue qu'aucune autre issue possible ne Pareto-domine.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">u<sub>i</sub>(X) ≥ u<sub>i</sub>(Y)</span> pour tout <span class="m">i</span>, et <span class="m">u<sub>j</sub>(X) &gt; u<sub>j</sub>(Y)</span> pour au moins un <span class="m">j</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Trouver les optima d'une liste d'issues</p><ol><li>Pour chaque issue, chercher une autre issue au moins aussi bonne pour tous et meilleure pour un.</li><li>Si on en trouve une, l'issue est dominée ; sinon, c'est un optimum.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Il existe en général plusieurs optima.</li><li>Deux issues peuvent n'être comparables dans aucun sens.</li><li>Efficace ne veut pas dire juste.</li></ul>
+    <p class="go"><a href="pareto.html">Outil : optimum de Pareto</a></p>
+  </section>
+
+  <section class="fiche" id="fiscalite">
+    <h2><span class="num">1.4</span>Incidence fiscale</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Taxe unitaire</dt><dd>Montant fixe par unité : <span class="m">p<sub>c</sub> = p<sub>p</sub> + t</span>.</dd>
+      <dt>Taxe ad valorem</dt><dd>Proportionnelle au prix : <span class="m">p<sub>c</sub> = (1 + τ)p<sub>p</sub></span>.</dd>
+      <dt>Incidence fiscale</dt><dd>Qui supporte réellement la taxe. Elle dépend des élasticités relatives, pas de celui qui la verse à l'État.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">O(p<sub>p</sub>) = D(p<sub>p</sub> + t)</span>, puis <span class="m">q<sub>t</sub> = O(p<sub>p</sub>)</span></li><li><span class="m">RF = t × q<sub>t</sub></span></li><li><span class="m">PS = t × (q* − q<sub>t</sub>) / 2</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Calculer l'incidence d'une taxe unitaire</p><ol><li>Résoudre <span class="m">O(p<sub>p</sub>) = D(p<sub>p</sub> + t)</span> pour obtenir le prix reçu.</li><li>En déduire le prix payé et la quantité.</li><li>Comparer <span class="m">p<sub>c</sub> − p*</span> et <span class="m">p* − p<sub>p</sub></span> : c'est la part de chacun.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>La recette se calcule avec <span class="m">q<sub>t</sub></span>, pas <span class="m">q*</span>.</li><li>Toujours vérifier <span class="m">O(p<sub>p</sub>) = D(p<sub>c</sub>)</span>.</li></ul>
+    <p class="go"><a href="fiscalite.html">Outil : incidence fiscale</a></p>
+  </section>
+
+  <section class="fiche" id="nash">
+    <h2><span class="num">1.5</span>Dilemme du prisonnier</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Équilibre de Nash</dt><dd>Situation où aucun joueur n'a intérêt à changer seul de stratégie.</dd>
+      <dt>Stratégie dominante</dt><dd>Meilleure réponse d'un joueur, quelle que soit la stratégie de l'autre.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>Dilemme du prisonnier : <span class="m">T &gt; R &gt; P &gt; S</span></li><li>L'équilibre <span class="m">(P ; P)</span> est Pareto-dominé par <span class="m">(R ; R)</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Trouver les équilibres de Nash d'une matrice</p><ol><li>Pour chaque stratégie de l'autre joueur, souligner la meilleure réponse du joueur 1.</li><li>Faire de même pour le joueur 2.</li><li>Les cases où les deux gains sont soulignés sont des équilibres.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>La coopération mutuelle n'est pas le seul optimum de Pareto : les issues où un seul joueur trahit le sont aussi.</li><li>On dit que l'issue coopérative Pareto-domine l'équilibre, pas qu'elle est « le » optimum.</li></ul>
+    <p class="go"><a href="dilemme-prisonnier.html">Outil : dilemme du prisonnier</a></p>
+  </section>
+
+  <h2 class="chap-t" id="ch2">Chapitre 2 · Les effets externes</h2>
+
+  <section class="fiche" id="externalites">
+    <h2><span class="num">2.1</span>Coût privé, coût social</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Externalité</dt><dd>Impact de l'activité de production ou de consommation d'un agent sur la fonction (utilité, production) d'un autre agent, sans compensation. Positive ou négative.</dd>
+      <dt>Coût marginal social</dt><dd>Coût de la dernière unité pour la collectivité : coût privé plus coût externe, ou moins bénéfice externe.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>Optimum : <span class="m">p = Cm<sup>s</sup></span></li><li>Négative : <span class="m">Cm<sup>s</sup> = Cm<sup>p</sup> + Cm<sup>e</sup></span></li><li>Positive : <span class="m">Cm<sup>s</sup> = Cm<sup>p</sup> − Bm</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Comparer marché et optimum</p><ol><li>Équilibre privé : <span class="m">p = Cm<sup>p</sup></span>, d'où <span class="m">q*</span>.</li><li>Optimum : <span class="m">p = Cm<sup>s</sup></span>, d'où <span class="m">q̄</span>.</li><li>Perte sèche : triangle entre la demande et <span class="m">Cm<sup>s</sup></span>, de <span class="m">q̄</span> à <span class="m">q*</span>.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Externalité négative : le marché surproduit. Positive : il sous-produit.</li><li><span class="m">Cm<sup>e</sup></span> dépend de la quantité : on l'évalue au point considéré.</li></ul>
+    <p class="go"><a href="ch2-externalites.html">Outil : coût privé, coût social</a></p>
+  </section>
+
+  <section class="fiche" id="pigou">
+    <h2><span class="num">2.2</span>Taxe et subvention</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Taxe pigouvienne</dt><dd>Fait payer au pollueur le coût marginal de l'externalité : principe pollueur-payeur.</dd>
+      <dt>Subvention à la réduction</dt><dd>Récompense chaque unité non produite : <span class="m">S = s(q<sup>max</sup> − q)</span>.</dd>
+      <dt>Transfert forfaitaire</dt><dd>Montant fixe, indépendant des quantités : il change la répartition sans changer les décisions.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">Π = pq − CT(q) − tq</span> ⇒ <span class="m">p = Cm<sup>p</sup> + t</span></li><li><span class="m">t = s = Cm<sup>e</sup>(q̄)</span></li><li><span class="m">IF = π̄ − π*</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Fixer la taxe optimale</p><ol><li>Calculer l'optimum <span class="m">q̄</span> avec <span class="m">p = Cm<sup>s</sup></span>.</li><li>Évaluer le coût externe marginal en <span class="m">q̄</span>.</li><li>Vérifier qu'avec cette taxe, la firme choisit bien <span class="m">q̄</span>.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li><span class="m">t</span> s'évalue à l'optimum <span class="m">q̄</span>, pas à l'équilibre <span class="m">q*</span>.</li><li>Taxe et subvention donnent la même allocation ; seule la répartition change.</li><li>L'État doit connaître <span class="m">Cm<sup>e</sup></span>.</li></ul>
+    <p class="go"><a href="ch2-pigou.html">Outil : taxe et subvention</a></p>
+  </section>
+
+  <section class="fiche" id="fusion">
+    <h2><span class="num">2.3</span>Fusion</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Fusion</dt><dd>Le coût imposé à l'autre firme devient interne : l'entité fusionnée maximise le profit joint et internalise l'externalité.</dd>
+      <dt>Contrainte de participation</dt><dd>Chaque firme accepte l'accord si elle gagne au moins autant qu'avant.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">Π<sub>J</sub> = pq<sub>1</sub> − CT<sub>1</sub>(q<sub>1</sub>) + pq<sub>2</sub> − CT<sub>2</sub>(q<sub>1</sub>, q<sub>2</sub>)</span></li><li>CPO : <span class="m">p = Cm<sub>1</sub><sup>s</sup></span> et <span class="m">p = Cm<sub>2</sub><sup>p</sup></span></li><li><span class="m">π<sub>1</sub>* / Π̄<sub>J</sub> ≤ α ≤ 1 − π<sub>2</sub>* / Π̄<sub>J</sub></span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Partager le profit joint</p><ol><li>Calculer les profits avant fusion, <span class="m">π<sub>1</sub>*</span> et <span class="m">π<sub>2</sub>*</span>.</li><li>Calculer le profit joint maximal <span class="m">Π̄<sub>J</sub></span>.</li><li>Chaque part <span class="m">α</span> doit rendre à chaque firme au moins son profit d'avant.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>L'intervalle d'accord suppose <span class="m">Π̄<sub>J</sub> ≥ π<sub>1</sub>* + π<sub>2</sub>*</span>.</li><li>Après la fusion, la firme victime produit davantage.</li></ul>
+    <p class="go"><a href="ch2-fusion.html">Outil : fusion et profit joint</a></p>
+  </section>
+
+  <section class="fiche" id="coase">
+    <h2><span class="num">2.4</span>Droits de propriété</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Théorème de Coase</dt><dd>L'attribution des droits de propriété est sans effet sur l'allocation optimale si les coûts de transaction sont négligeables.</dd>
+      <dt>Droits de propriété</dt><dd>Exclusifs et librement transférables.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">p<sub>E</sub> = Cm<sup>e</sup>(q̄<sub>1</sub>)</span></li><li><span class="m">p = Cm<sub>1</sub><sup>p</sup> + p<sub>E</sub> = Cm<sub>1</sub><sup>s</sup></span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Trouver l'équilibre du marché des droits</p><ol><li>Le pollueur demande des droits tant que <span class="m">p − Cm<sub>1</sub><sup>p</sup> ≥ p<sub>E</sub></span>.</li><li>La victime en cède tant que <span class="m">p<sub>E</sub> ≥ Cm<sup>e</sup></span>.</li><li>L'égalité des deux donne <span class="m">q̄<sub>1</sub></span> et <span class="m">p<sub>E</sub></span>.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>L'attribution change la répartition des profits, pas l'allocation.</li><li>Avec des coûts de transaction élevés, l'attribution détermine l'allocation.</li></ul>
+    <p class="go"><a href="ch2-coase.html">Outil : droits de propriété</a></p>
+  </section>
+
+  <h2 class="chap-t" id="ch3">Chapitre 3 · Les biens collectifs</h2>
+
+  <section class="fiche" id="typologie">
+    <h2><span class="num">3.1</span>Rivalité et exclusion</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Bien rival</dt><dd>Sa consommation par un agent empêche sa consommation par un autre.</dd>
+      <dt>Bien exclusif</dt><dd>On peut empêcher un agent de le consommer, en général en lui faisant payer un prix.</dd>
+      <dt>Bien collectif pur</dt><dd>Non rival et non exclusif : tous consomment la même quantité <span class="m">Y</span>, et personne ne peut en être écarté.</dd>
+      <dt>Bien public</dt><dd>Bien dont la production est assurée par une personne publique. La distinction porte sur le producteur, pas sur le bien.</dd>
+      <dt>Passager clandestin</dt><dd>Agent qui profite d'un bien collectif sans contribuer à son financement.</dd>
+    </dl>
+    <h3>Typologie de Samuelson</h3>
+    <div class="tw"><table class="t typo"><tr><th></th><th>Exclusif</th><th>Non exclusif</th></tr>
+      <tr><th>Rival</th><td>Bien marchand · stylo</td><td>Bien commun · bancs de poissons</td></tr>
+      <tr><th>Non rival</th><td>Bien de club · autoroute à péage</td><td>Bien collectif pur · défense nationale</td></tr></table></div>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Classer un bien</p><ol><li>Rivalité : un usager de plus réduit-il ce dont disposent les autres ?</li><li>Exclusion : peut-on, en pratique, interdire l'accès à qui ne paie pas ?</li><li>Préciser le contexte : encombrement, technologie (décodeur), institutions (droits de port).</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Non rival n'implique pas non exclusif : une chaîne cryptée est un bien de club.</li><li>Bien collectif ne veut pas dire produit par l'État : une radio FM privée est un bien collectif.</li><li>Une route saturée devient rivale.</li></ul>
+    <p class="go"><a href="ch3-typologie.html">Outil : rivalité et exclusion</a></p>
+  </section>
+
+  <section class="fiche" id="bls">
+    <h2><span class="num">3.2</span>Production optimale</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Disposition marginale à payer</dt><dd><span class="m">TMS<sup>i</sup><sub>X→Y</sub></span> : ce que l'agent <span class="m">i</span> céderait de bien marchand pour une unité de bien collectif en plus.</dd>
+      <dt>Condition BLS</dt><dd>Bowen-Lindahl-Samuelson : à l'optimum, la somme des dispositions marginales à payer égale le coût marginal du bien collectif.</dd>
+      <dt>Somme verticale</dt><dd>Pour un bien collectif, on additionne les dispositions à payer à quantité donnée, et non les quantités à prix donné.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li><span class="m">Σ<sub>i</sub> TMS<sup>i</sup><sub>X→Y</sub> = TMT<sub>X→Y</sub></span></li><li>Marché ou souscription : <span class="m">TMS<sup>i</sup> = TMT</span> pour le seul agent qui finance</li><li>Avec <span class="m">U<sub>i</sub> = X<sub>i</sub> + a<sub>i</sub> ln Y</span> et <span class="m">TMT = c</span> : <span class="m">Y* = Σa<sub>i</sub> / c</span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Calculer la quantité optimale</p><ol><li>Frontière de production, puis <span class="m">TMT = −dX/dY</span>.</li><li>Calculer chaque <span class="m">TMS<sup>i</sup> = (∂U<sub>i</sub>/∂Y) / (∂U<sub>i</sub>/∂X<sub>i</sub>)</span>.</li><li>Écrire <span class="m">Σ TMS<sup>i</sup> = TMT</span> et résoudre en <span class="m">Y</span>.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Le marché égalise un seul TMS au TMT : il sous-produit.</li><li><span class="m">Y*</span> n'est unique que si les utilités sont quasi-linéaires.</li><li>BLS dit combien produire, pas qui paie.</li></ul>
+    <p class="go"><a href="ch3-bls.html">Outil : production optimale</a></p>
+  </section>
+
+  <section class="fiche" id="financement">
+    <h2><span class="num">3.3</span>Financement</h2>
+    <h3>Définitions</h3>
+    <dl class="defs">
+      <dt>Équilibre de Lindahl</dt><dd>Prix individualisés <span class="m">p<sup>i</sup><sub>Y</sub></span> tels que tous demandent la même quantité et que <span class="m">Σ p<sup>i</sup><sub>Y</sub> = p<sub>Y</sub></span>. C'est un optimum de Pareto.</dd>
+      <dt>Souscription volontaire</dt><dd>Chacun choisit sa contribution <span class="m">t<sub>i</sub> ≥ 0</span>, celles des autres étant données. L'équilibre de Nash sous-produit.</dd>
+      <dt>Vote de Bowen</dt><dd>Quantité choisie à la majorité, coût partagé à parts égales.</dd>
+      <dt>Théorème de Black</dt><dd>Préférences unimodales et nombre impair d'électeurs : la majorité retient la quantité préférée de l'électeur médian.</dd>
+    </dl>
+    <h3>Formules</h3>
+    <ul class="forms"><li>Lindahl : <span class="m">TMS<sup>i</sup> = p<sup>i</sup><sub>Y</sub> / p<sub>X</sub></span></li><li>Souscription : <span class="m">t<sub>i</sub> = max(0 ; a<sub>i</sub> − T<sub>−i</sub>)</span>, avec <span class="m">c = 1</span></li><li>Vote : <span class="m">TMS<sup>i</sup> = Cm / n</span> ; optimal si <span class="m">TMS<sup>méd</sup> = TMS moyen</span></li><li>Perte de bien-être : <span class="m">W(Y*) − W(Y)</span>, avec <span class="m">W = Σ U<sub>i</sub></span></li></ul>
+    <h3>Méthodes</h3>
+    <div class="meth"><p>Comparer les trois mécanismes</p><ol><li>Calculer <span class="m">Y*</span> par la condition BLS.</li><li>Lindahl : <span class="m">p<sup>i</sup> = TMS<sup>i</sup>(Y*)</span>. Souscription : seul l'agent au plus fort <span class="m">a<sub>i</sub></span> contribue. Vote : projets <span class="m">Y<sub>i</sub></span>, puis médian.</li><li>Comparer chaque quantité à <span class="m">Y*</span> et mesurer la perte.</li></ol></div>
+    <h3>Pièges</h3>
+    <ul class="pieges"><li>Lindahl suppose les préférences connues : déclarées, elles seraient sous-évaluées.</li><li>Le vote ignore l'intensité des préférences : seul compte le rang.</li><li>Les passagers clandestins perdent au passage à l'optimum, sauf compensation.</li></ul>
+    <p class="go"><a href="ch3-financement.html">Outil : financement</a> · <a href="ch3-jeu.html">Jeu du bien public</a></p>
+  </section>
+
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+</div>
+</body>
+</html>

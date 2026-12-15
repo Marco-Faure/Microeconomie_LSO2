@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le jeu du bien public – Microéconomie LSO2</title>
+<meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
+<link rel="stylesheet" href="style.css">
+<script src="commun.js"></script>
+<style>
+.play{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:8px 0 4px}
+.play output{font-family:var(--serif);font-size:1.6rem;min-width:2.2em}
+.play input[type=range]{flex:1 1 220px}
+.rule{max-width:70ch}
+table.t td.me,table.t th.me{font-weight:600}
+table.t td.pun{color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="site-nav"></div>
+  <header class="top">
+    <div>
+      <h1>Le jeu du bien public</h1>
+    </div>
+    <div class="side">
+      <div class="score"><span id="scoreTxt"></span><span class="dots" id="dots"></span></div>
+    </div>
+  </header>
+
+  <section class="block">
+    <div class="stage">
+      <div>
+        <p class="rule">À chaque tour, chaque joueur reçoit 20 jetons et choisit combien il verse au pot. Le pot est multiplié par 1,6 puis partagé à parts égales entre les quatre. Un jeton versé rapporte donc 0,4 à celui qui le verse, et 1,6 au groupe.</p>
+        <div class="seg" role="group" aria-label="Règles">
+          <button data-s="0" aria-pressed="true">Sans sanctions</button>
+          <button data-s="1" aria-pressed="false">Avec sanctions</button>
+        </div>
+        <p class="small" id="srule"></p>
+        <div class="card pad">
+          <div class="exo-head" style="display:flex;justify-content:space-between;align-items:center"><span class="small" id="tour"></span><button class="btn ghost" id="restart">Nouvelle partie</button></div>
+          <div class="play"><label for="mine" class="small">Ta contribution</label><input type="range" id="mine" min="0" max="20" step="1" value="10"><output id="minev">10</output><button class="btn" id="go">Verser</button></div>
+          <div class="fbk" id="res" hidden aria-live="polite"></div>
+          <div class="tw"><table class="t" id="tab"></table></div>
+        </div>
+      </div>
+      <div class="stick">
+        <div class="card">
+          <svg class="ch" id="ch" aria-label="Contributions moyennes par tour"></svg>
+          <div class="legend"><span><i class="ln" style="border-color:var(--ink)"></i>Ta contribution</span><span><i class="ln" style="border-color:var(--navy)"></i>Moyenne des trois autres</span><span><i class="ln dash" style="border-color:#8A909B"></i>Optimum collectif : tout verser</span></div>
+          <p class="cap">En laboratoire, les joueurs versent 40 à 60 % de leur dotation au premier tour, puis de moins en moins (Ledyard, 1995). Avec des sanctions, les contributions remontent (Fehr et Gächter, 2000).</p>
+        </div>
+        <div class="defis">
+          <div class="defi" id="d0">
+            <div class="lab"><span class="ic"></span>Défi 1</div>
+            <div>Dans un tour isolé, quelle est ta stratégie dominante ?</div>
+            <div class="opts" id="q0" style="margin-top:10px">
+              <button class="opt" data-ok="0">Tout verser : le pot est multiplié par 1,6.</button>
+              <button class="opt" data-ok="1">Ne rien verser : chaque jeton versé ne te rapporte que 0,4.</button>
+              <button class="opt" data-ok="0">Verser autant que la moyenne des autres.</button>
+            </div>
+            <div class="st" id="s0"></div>
+            <div class="fb">Exact. Quoi que fassent les autres, garder un jeton rapporte 1 et le verser 0,4. Si tous raisonnent ainsi, chacun garde 20, alors que tout verser rapporterait 32 à chacun : c'est un dilemme du prisonnier à quatre.</div>
+          </div>
+          <div class="defi" id="d1">
+            <div class="lab"><span class="ic"></span>Défi 2</div>
+            <div>Sans sanctions, termine une partie en gagnant plus que chacun des trois autres.</div>
+            <div class="st" id="s1"></div>
+            <div class="fb">C'est la logique du passager clandestin : tu profites du pot que les autres remplissent. Mais si tous jouent ainsi, le pot se vide.</div>
+          </div>
+          <div class="defi" id="d2">
+            <div class="lab"><span class="ic"></span>Défi 3</div>
+            <div>Avec sanctions, termine une partie où les trois autres versent en moyenne au moins 14 jetons au dernier tour.</div>
+            <div class="st" id="s2"></div>
+            <div class="fb">La menace de sanction rend la contribution plus avantageuse que le passager clandestin. Le modèle de Nash ne prévoit pas qu'on paie pour punir : les joueurs le font pourtant.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-pager"></div>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+</div>
+
+<script>
+(() => {
+  const D = Defis(3);
+  const NOMS = ['Alix', 'Basile', 'Chloé'], T = 8, E = 20, K = 1.6;
+  let g;
+  const svg = $('#ch');
+  const F = Frame(svg, { x1: T, y1: 20, x0: 0, dx: 1, dy: 5, xl: 'tour', yl: 'jetons', H: 300, fx: v => v, fy: v => v });
+  function start(sanc) {
+    g = { sanc, k: 0, hist: [], tot: [0, 0, 0, 0], bots: NOMS.map(() => ({ c: rnd(7, 13), base: Math.random() })) };
+    $('#res').hidden = true; $('#go').disabled = false; draw();
+  }
+  function draw() {
+    $('#tour').textContent = g.k < T ? `Tour ${g.k + 1} sur ${T}` : 'Partie terminée';
+    $('#srule').textContent = g.sanc ? 'Après chaque tour, les autres joueurs peuvent payer 1 jeton pour en retirer 3 à celui qui a versé nettement moins que la moyenne.' : 'Personne ne peut sanctionner personne.';
+    const H = g.hist;
+    $('#tab').innerHTML = `<tr><th>Tour</th><th class="me">Toi</th>${NOMS.map(n => `<th>${n}</th>`).join('')}<th>Ton gain</th></tr>`
+      + H.map((h, i) => `<tr><td>${i + 1}</td><td class="me">${h.c[0]}</td>${h.c.slice(1).map(v => `<td>${v}</td>`).join('')}<td>${fr(h.gain[0])}${h.pun ? ` <span class="small">(−${h.pun})</span>` : ''}</td></tr>`).join('')
+      + (H.length ? `<tr class="tot"><td>Total</td><td class="me">${fr(g.tot[0])}</td>${g.tot.slice(1).map(v => `<td>${fr(v)}</td>`).join('')}<td></td></tr>` : '');
+    let s = F.seg(0.5, 20, T + 0.5, 20, C.gray, 1.4, 'stroke-dasharray="5 4"');
+    if (H.length) {
+      const pts = f => H.map((h, i) => `${F.X(i + 1)} ${F.Y(f(h))}`).join('L');
+      s += `<path d="M${pts(h => h.c[0])}" fill="none" stroke="${C.ink}" stroke-width="2.2"/>`;
+      s += `<path d="M${pts(h => (h.c[1] + h.c[2] + h.c[3]) / 3)}" fill="none" stroke="${C.navy}" stroke-width="2.4"/>`;
+      H.forEach((h, i) => { s += F.dot(i + 1, h.c[0], C.ink, 4) + F.dot(i + 1, (h.c[1] + h.c[2] + h.c[3]) / 3, C.navy, 4); });
+    }
+    F.draw(s);
+  }
+  function play() {
+    if (g.k >= T) return;
+    const mine = +$('#mine').value, prev = g.hist[g.k - 1];
+    const c = [mine, ...g.bots.map((b, i) => {
+      if (!prev) return b.c;
+      const avgO = (prev.c.reduce((u, v) => u + v, 0) - prev.c[i + 1]) / 3;
+      let v = 0.5 * prev.c[i + 1] + 0.5 * avgO - (g.sanc ? -1.2 : 1.6) + (Math.random() - .5) * 2;
+      if (g.sanc && prev.punBy && prev.punBy[i + 1]) v += 3 * prev.punBy[i + 1];
+      return Math.max(0, Math.min(E, Math.round(v)));
+    })];
+    const pot = c.reduce((u, v) => u + v, 0), share = K * pot / 4;
+    const gain = c.map(v => E - v + share);
+    let pun = 0, punBy = [0, 0, 0, 0], txt = '';
+    if (g.sanc) {
+      const avg = pot / 4;
+      c.forEach((v, j) => { if (v < avg - 3) [1, 2, 3].forEach(i => { if (i !== j && Math.random() < .75) { gain[i] -= 1; gain[j] -= 3; punBy[j]++; } }); });
+      pun = 3 * punBy[0];
+      if (punBy[0]) txt = ` ${punBy[0]} joueur${punBy[0] > 1 ? 's' : ''} t'${punBy[0] > 1 ? 'ont' : 'a'} sanctionné : −${pun}.`;
+    }
+    gain.forEach((v, i) => g.tot[i] += v);
+    g.hist.push({ c, gain, pun, punBy }); g.k++;
+    const r = $('#res'); r.hidden = false; r.className = 'fbk';
+    r.innerHTML = `Pot : ${pot} jetons, soit ${fr(K * pot)} après multiplication, ${fr(share)} pour chacun. Tu gardes ${E - mine} et reçois ${fr(share)} : ${fr(E - mine + share)}.${txt}`;
+    if (g.k === T) end();
+    draw();
+  }
+  function end() {
+    $('#go').disabled = true;
+    const last = g.hist[T - 1], avgLast = (last.c[1] + last.c[2] + last.c[3]) / 3, best = g.tot[0] > Math.max(...g.tot.slice(1));
+    let msg = ` Partie terminée : tu as ${fr(g.tot[0])} jetons. En versant tous 20 à chaque tour, chacun en aurait eu ${fr(T * K * 20)}.`;
+    if (!g.sanc && best) D.win(1); else if (!g.sanc) $('#s1').textContent = 'Les autres ont fini devant toi. Essaie de verser moins qu\'eux.';
+    if (g.sanc && avgLast >= 14) D.win(2); else if (g.sanc) $('#s2').textContent = `Au dernier tour, les autres ont versé ${fr(avgLast)} en moyenne. Il faut 14.`;
+    $('#res').innerHTML += msg;
+  }
+  $('#mine').addEventListener('input', e => $('#minev').textContent = e.target.value);
+  $('#go').addEventListener('click', play);
+  $('#restart').addEventListener('click', () => start(g.sanc));
+  document.querySelectorAll('[data-s]').forEach(b => b.addEventListener('click', () => { document.querySelectorAll('[data-s]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); start(b.dataset.s === '1'); }));
+  document.querySelectorAll('#q0 .opt').forEach(b => b.addEventListener('click', () => {
+    if (b.dataset.ok === '1') { document.querySelectorAll('#q0 .opt').forEach(o => o.disabled = true); b.classList.add('right'); $('#s0').textContent = ''; D.win(0); }
+    else { b.classList.add('wrong'); b.disabled = true; $('#s0').textContent = 'Non : compare ce que te rapporte un jeton gardé et un jeton versé.'; }
+  }));
+  start(false);
+})();
+</script>
+</body>
+</html>

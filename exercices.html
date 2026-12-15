@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Générateur d'exercices – Outils interactifs, microéconomie LSO2</title>
+<title>Générateur d'exercices – Microéconomie LSO2</title>
 <meta name="author" content="Marc-Antoine Faure Colonna d'Istria">
 <link rel="stylesheet" href="style.css">
 <script src="commun.js"></script>
@@ -46,7 +46,6 @@
   <header class="top">
     <div>
       <h1>Générateur d'exercices</h1>
-      <p class="lede no-print">Compose une feuille d'exercices sur les thèmes de ton choix. Les valeurs changent à chaque tirage : réponds en ligne avec vérification et correction, ou imprime la feuille, avec ou sans le corrigé.</p>
       <p class="print-head print-only"><span>Microéconomie LSO2</span><span>Nom : ..............................................</span><span id="pdate"></span></p>
     </div>
   </header>
@@ -77,14 +76,14 @@
     <section class="corrige print-only" id="corrige"></section>
   </section>
 
-  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Outils interactifs, microéconomie LSO2. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
+  <footer>© 2026 Marc-Antoine Faure Colonna d'Istria. Microéconomie LSO2, Université Paris Dauphine-PSL. Mesure d'audience anonyme, sans cookies, avec GoatCounter.</footer>
 </div>
 
 <script>
 (() => {
   const sel = new Set(GEN_ORDRE);
   let n = 3, handles = [], wins = new Set();
-  const chs = [[1, 'Chapitre 1 · Équilibres et optimalités'], [2, 'Chapitre 2 · Les effets externes']];
+  const chs = [[1, 'Chapitre 1 · Équilibres et optimalités'], [2, 'Chapitre 2 · Les effets externes'], [3, 'Chapitre 3 · Les biens collectifs']];
   function groups() {
     $('#groups').innerHTML = chs.map(([c, t]) => {
       const ks = GEN_ORDRE.filter(k => GEN[k].ch === c), all = ks.every(k => sel.has(k));

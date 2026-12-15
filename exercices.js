@@ -258,5 +258,95 @@ GEN.coase = { ch: 2, titre: 'Droits à polluer et théorème de Coase', gen: () 
   };
 } };
 
+/* ---------- Chapitre 3 : biens collectifs ----------
+   Préférences quasi-linéaires U_i = x_i + a_i ln G, coût marginal constant c. */
+const LIEUX = [['Une commune forestière', 'heures de surveillance des feux'], ['Un village de montagne', 'heures de déneigement'], ['Une île', 'heures d\'éclairage du phare'], ['Une impasse', 'lampadaires'], ['Un hameau au bord du fleuve', 'mètres de digue']];
+function tmsGraph(svg, a, c, Gs, Gn, Gv) {
+  const S = a.reduce((u, v) => u + v, 0), xm = Math.max(Gs, Gv || 0) * 1.4;
+  grBase(svg, { x1: Math.max(Gs, Gv || 0) * 1.35, y1: c * 2.6, xl: 'G', yl: 'TMS', draw: F => {
+    const x0 = S / (c * 2.6 * 1.1);
+    let g = '';
+    if (Gn != null && Gn < Gs) { let d = `M${F.X(Gn)} ${F.Y(c)}`; for (let i = 0; i <= 40; i++) { const x = Gn + (Gs - Gn) * i / 40; d += `L${F.X(x).toFixed(1)} ${F.Y(S / x).toFixed(1)}`; } g += `<path d="${d}Z" fill="${C.brick}" fill-opacity=".22"/>`; }
+    a.forEach(ai => g += F.curve(x => ai / x, ai / (c * 2.6 * 1.1), xm, C.gray, 1.6, 'stroke-dasharray="5 4"', 120));
+    g += F.curve(x => S / x, x0, xm, C.navy, 2.6, '', 160) + F.seg(0, c, BIG, c, C.brick, 2.4);
+    let t = F.dot(Gs, c, C.navy) + etq(F, Gs, c, 'G*', C.navy, 'start', 6, 18);
+    if (Gn != null) t += F.dot(Gn, c, C.ink) + etq(F, Gn, c, 'G<tspan dy="4" font-size="12">N</tspan>', C.ink, 'end', -6, -8);
+    if (Gv != null) t += F.seg(Gv, 0, Gv, c * 2.6, C.ink, 1.3, 'stroke-dasharray="4 4"') + etq(F, Gv, c * 2.3, 'G<tspan dy="4" font-size="12">vote</tspan>', C.ink, 'start', 6, 0);
+    return [g, t];
+  } });
+}
+function tirerA(n = 3) { for (;;) { const a = Array.from({ length: n }, () => rnd(2, 12) * 2).sort((u, v) => u - v); if (new Set(a).size === n) return a; } }
+
+GEN.bls = { ch: 3, titre: 'Condition BLS et souscription volontaire', gen: () => {
+  const [lieu, bien] = pick(LIEUX), al = pick([1, 2, 3]);
+  let a; do a = tirerA(); while (a.reduce((u, v) => u + v, 0) % al);
+  const S = a[0] + a[1] + a[2], Gs = S / al, Lb = Gs + rnd(2, 8) * 5, Xs = al * (Lb - Gs), Gn = a[2] / al;
+  const perte = S * Math.log(Gs / Gn) - al * (Gs - Gn);
+  return {
+    enonce: `<p>${lieu} de trois habitants dispose de ${m(`L̄ = ${Lb}`)} unités de travail, qui produisent un bien marchand ${m(`X = ${al === 1 ? '' : al}L<sub>X</sub>`)}, pris comme numéraire, et des ${bien} ${m('G = L<sub>G</sub>')}, un bien collectif pur.</p><p>Les préférences sont ${m('U<sub>i</sub> = x<sub>i</sub> + a<sub>i</sub> ln G')}, avec ${m(`(a<sub>1</sub> ; a<sub>2</sub> ; a<sub>3</sub>) = (${a.join(' ; ')})`)}.</p>`,
+    q: [
+      { label: `${m('TMT<sub>x→G</sub>')}`, ans: al },
+      { label: `Quantité optimale ${m('G*')}`, ans: Gs, diag: [[Gn, 'C\'est la quantité que financerait l\'habitant 3 seul. L\'optimum égalise la somme des TMS au TMT.'], [S, 'Tu as oublié de diviser par le TMT.']] },
+      { label: `Bien marchand à l'optimum ${m('X*')}`, ans: Xs },
+      { label: `Quantité en souscription volontaire ${m('G<sup>N</sup>')}`, ans: Gn, diag: [[Gs, 'C\'est l\'optimum. En souscription, chacun compare son propre TMS au TMT.'], [a[0] / al, 'L\'habitant 1 cesse de contribuer le premier : c\'est celui qui valorise le plus le bien qui finance.']] },
+      { label: 'Perte de bien-être de la souscription', ans: perte, tol: 0.02 }],
+    graph: svg => tmsGraph(svg, a, al, Gs, Gn),
+    legende: 'TMS individuels en pointillés, leur somme en bleu, TMT en rouge. La zone rouge est la perte de bien-être de la souscription volontaire.',
+    sol: `<ol>
+      <li>Frontière : ${m(`X/${al} + G = ${Lb}`)}, soit ${m(`X + ${al}G = ${al * Lb}`)}, d'où ${m(`TMT<sub>x→G</sub> = −dX/dG = ${al}`)}.</li>
+      <li>${m('TMS<sup>i</sup> = a<sub>i</sub>/G')}. Condition BLS : ${m(`${a.join('/G + ')}/G = ${al}`)}, d'où ${m(`G* = ${S}/${al} = ${fr(Gs)}`)}.</li>
+      <li>${m(`X* = ${al * Lb} − ${al} × ${fr(Gs)} = ${fr(Xs)}`)}.</li>
+      <li>Chaque habitant contribue tant que ${m(`a<sub>i</sub>/G > ${al}`)}. L'habitant 3 porte seul ${m('G')} jusqu'à ${m(`${a[2]}/${al} = ${fr(Gn)}`)} ; à ce niveau, les TMS des deux autres sont inférieurs au TMT : ils ne contribuent pas.</li>
+      <li>${m(`W(G) = ${S} ln G − ${al}G + cste`)}, d'où ${m(`W(G*) − W(G<sup>N</sup>) = ${S} ln(${fr(Gs)}/${fr(Gn)}) − ${al} × ${fr(Gs - Gn)} ≈ ${fr(perte)}`)}.</li></ol>`
+  };
+} };
+
+GEN.lindahl = { ch: 3, titre: 'Prix de Lindahl', gen: () => {
+  const [lieu, bien] = pick(LIEUX), c = pick([1, 2, 3, 4]);
+  let a; do a = tirerA(); while (a.reduce((u, v) => u + v, 0) % c);
+  const S = a[0] + a[1] + a[2], Gs = S / c, p = a.map(v => v / Gs);
+  const frac = i => { const g = (u, v) => v ? g(v, u % v) : u, n = a[i] * c, d = S, k = g(n, d); return d / k === 1 ? `${n / k}` : `${n / k}/${d / k}`; };
+  return {
+    enonce: `<p>${lieu} de trois habitants finance des ${bien} ${m('G')}, un bien collectif pur produit à coût marginal constant ${m(`c = ${c}`)}. Le bien marchand est le numéraire.</p><p>Les préférences sont ${m('U<sub>i</sub> = x<sub>i</sub> + a<sub>i</sub> ln G')}, avec ${m(`(a<sub>1</sub> ; a<sub>2</sub> ; a<sub>3</sub>) = (${a.join(' ; ')})`)}. Un commissaire-priseur annonce à chacun un prix individualisé ${m('p<sub>i</sub>')}.</p>`,
+    q: [
+      { label: `Quantité d'équilibre de Lindahl ${m('G')}`, ans: Gs },
+      { label: `Prix individualisé ${m('p<sub>1</sub>')}`, ans: p[0] },
+      { label: `Prix individualisé ${m('p<sub>2</sub>')}`, ans: p[1] },
+      { label: `Prix individualisé ${m('p<sub>3</sub>')}`, ans: p[2], diag: [[c / 3, 'C\'est un partage à parts égales. Chez Lindahl, chacun paie selon sa disposition marginale à payer.']] },
+      { label: 'Dépense de l\'habitant 3', ans: a[2], diag: [[p[2], 'C\'est son prix unitaire : multiplie-le par la quantité.']] }],
+    graph: svg => tmsGraph(svg, a, c, Gs),
+    legende: 'À l\'équilibre, chaque prix individualisé se lit sur la courbe de TMS de l\'habitant en G*.',
+    sol: `<ol>
+      <li>L'habitant ${m('i')} maximise ${m('R − p<sub>i</sub>G + a<sub>i</sub> ln G')} : il demande ${m('G<sub>i</sub> = a<sub>i</sub>/p<sub>i</sub>')}, c'est-à-dire ${m('TMS<sup>i</sup> = p<sub>i</sub>')}.</li>
+      <li>Tous demandent la même quantité et ${m(`p<sub>1</sub> + p<sub>2</sub> + p<sub>3</sub> = ${c}`)} : ${m(`${S}/G = ${c}`)}, d'où ${m(`G = ${fr(Gs)}`)}. C'est la condition BLS.</li>
+      <li>${m(`p<sub>i</sub> = a<sub>i</sub>/${fr(Gs)}`)} : ${m(`p<sub>1</sub> = ${frac(0)}`)}, ${m(`p<sub>2</sub> = ${frac(1)}`)}, ${m(`p<sub>3</sub> = ${frac(2)}`)}. Leur somme vaut bien ${c}.</li>
+      <li>Chaque habitant dépense ${m('p<sub>i</sub>G = a<sub>i</sub>')}, soit ${a.join(', ')}. Le total, ${S}, couvre le coût ${m(`${c} × ${fr(Gs)}`)}.</li>
+      <li>Limite : il faut connaître les ${m('a<sub>i</sub>')}. Déclarés, ils seraient sous-évalués.</li></ol>`
+  };
+} };
+
+GEN.bowen = { ch: 3, titre: 'Vote de Bowen et électeur médian', gen: () => {
+  const [lieu, bien] = pick(LIEUX), c = pick([1, 3]);
+  let a; do a = tirerA(); while (a[1] * 3 === a[0] + a[1] + a[2] && Math.random() < .7);
+  const S = a[0] + a[1] + a[2], proj = a.map(v => 3 * v / c), Gs = S / c, Gv = proj[1];
+  const verdict = Gv < Gs ? 'sous-production' : Gv > Gs ? 'surproduction' : 'quantité optimale';
+  return {
+    enonce: `<p>${lieu} de trois habitants vote sur la quantité de ${bien} ${m('G')}, un bien collectif pur produit à coût ${m(`C(G) = ${c === 1 ? '' : c}G`)}. Le coût est partagé à parts égales.</p><p>Les préférences sont ${m('U<sub>i</sub> = x<sub>i</sub> + a<sub>i</sub> ln G')}, avec ${m(`(a<sub>1</sub> ; a<sub>2</sub> ; a<sub>3</sub>) = (${a.join(' ; ')})`)}. Chaque habitant propose la quantité qu'il préfère.</p>`,
+    q: [
+      { label: `Projet de l'habitant 1 ${m('G<sub>1</sub>')}`, ans: proj[0], diag: [[a[0] / c, 'Avec un financement égalitaire, chacun ne paie qu\'un tiers de chaque unité : TMS = c/3.']] },
+      { label: `Projet de l'habitant 2 ${m('G<sub>2</sub>')}`, ans: proj[1] },
+      { label: `Projet de l'habitant 3 ${m('G<sub>3</sub>')}`, ans: proj[2] },
+      { label: 'Quantité retenue par le vote', ans: Gv, diag: [[(proj[0] + proj[1] + proj[2]) / 3, 'C\'est la moyenne des projets. La majorité retient le projet de l\'électeur médian.']] },
+      { label: `Quantité optimale ${m('G*')}`, ans: Gs }],
+    graph: svg => tmsGraph(svg, a, c, Gs, null, Gv),
+    legende: 'Le vote retient le projet de l\'électeur médian (pointillés verticaux). L\'optimum G* est à l\'intersection de la somme des TMS et du coût marginal.',
+    sol: `<ol>
+      <li>Chacun paie ${m(`${c === 1 ? '' : c}G/3`)}. L'habitant ${m('i')} maximise ${m(`R − ${c === 1 ? '' : c}G/3 + a<sub>i</sub> ln G`)} : ${m(`a<sub>i</sub>/G = ${c}/3`)}, d'où ${m(`G<sub>i</sub> = ${3 / c === 1 ? '' : 3 / c}a<sub>i</sub>`)}.</li>
+      <li>Projets : ${proj.map(fr).join(', ')}. Les préférences sont unimodales (${m('U″ = −a<sub>i</sub>/G² < 0')}).</li>
+      <li>Théorème de Black : la majorité retient le projet de l'électeur médian, l'habitant 2, soit ${m(`G = ${fr(Gv)}`)}.</li>
+      <li>Condition BLS : ${m(`${S}/G = ${c}`)}, d'où ${m(`G* = ${fr(Gs)}`)}. Le vote conduit à une ${verdict} : le coefficient médian, ${a[1]}, ${a[1] * 3 === S ? 'est égal' : a[1] * 3 < S ? 'est inférieur' : 'est supérieur'} au coefficient moyen, ${fr(S / 3)}.</li></ol>`
+  };
+} };
+
 /* Ordre d'affichage dans le générateur */
-const GEN_ORDRE = ['surplus', 'plancher', 'edgeworth', 'fiscalite', 'pigou', 'fusion', 'coase'];
+const GEN_ORDRE = ['surplus', 'plancher', 'edgeworth', 'fiscalite', 'pigou', 'fusion', 'coase', 'bls', 'lindahl', 'bowen'];
